@@ -36,7 +36,7 @@ const backgroundSvg = `
   <text x="400" y="240" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="700">Iván Aguilar</text>
   <text x="400" y="310" fill="#06b6d4" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">Software Engineer · IvamDEV</text>
   <text x="400" y="370" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="26">.NET · React · Laravel · Azure</text>
-  <text x="400" y="430" fill="#64748b" font-family="Segoe UI, system-ui, sans-serif" font-size="22">ivamlabs.com</text>
+  <text x="400" y="430" fill="#64748b" font-family="Segoe UI, system-ui, sans-serif" font-size="22">ivam.dev</text>
 </svg>`;
 
 async function main() {

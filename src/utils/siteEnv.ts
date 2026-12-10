@@ -1,5 +1,5 @@
-/** URL canónica de producción (ivamlabs.com). UAT siempre apunta aquí. */
-export const PROD_SITE = "https://ivamlabs.com";
+/** URL canónica de producción (ivam.dev). UAT siempre apunta aquí. */
+export const PROD_SITE = "https://ivam.dev";
 
 export const isProdBuild = import.meta.env.ASTRO_ENV === "prod";
 

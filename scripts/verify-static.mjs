@@ -3,7 +3,7 @@
  * Verificación estática post-build (complemento a Lighthouse).
  * Falla si faltan artefactos críticos en dist/.
  *
- * VERIFY_PROFILE=prod (default) — build prod, indexable, canonical ivamlabs.com
+ * VERIFY_PROFILE=prod (default) — build prod, indexable, canonical ivam.dev
  * VERIFY_PROFILE=uat — build UAT GitHub Pages, noindex + base /Portafolio/
  */
 import { readFileSync, statSync, existsSync } from "node:fs";
@@ -53,7 +53,7 @@ if (profile === "uat") {
   check("sin noindex (prod)", !/noindex/i.test(html));
 }
 
-check("canonical ivamlabs.com", html.includes("https://ivamlabs.com/"));
+check("canonical ivam.dev", html.includes("https://ivam.dev/"));
 check("og:image", html.includes("og:image"));
 check("JSON-LD Person", html.includes('"@type":"Person"') || html.includes('"@type": "Person"'));
 check("Descargar CV", html.includes("Descargar CV"));
