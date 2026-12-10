@@ -34,7 +34,7 @@ Local: http://localhost:4321/Portafolio (base path UAT por defecto)
 | Comando | Entorno | Site | Base |
 |---------|---------|------|------|
 | `npm run build:uat` | UAT / local | github.io | `/Portafolio` |
-| `npm run build:prod` | Producción | ivamlabs.com | `/` |
+| `npm run build:prod` | Producción | ivam.dev | `/` |
 
 Preview local:
 
@@ -50,7 +50,7 @@ En producción el build de `main` corre en **GitHub Actions**, no en local ni en
 | Entorno | Rama | URL | Build | Deploy |
 |---------|------|-----|-------|--------|
 | UAT | `develop` | https://ivanam2694.github.io/Portafolio/ | GitHub Actions | GitHub Pages |
-| Producción | `main` | https://ivamlabs.com | GitHub Actions | VPS (rsync SSH) |
+| Producción | `main` | https://ivam.dev | GitHub Actions | VPS (rsync SSH) |
 
 Detalle operativo, secrets y checklist: [`deploy.md`](deploy.md)
 

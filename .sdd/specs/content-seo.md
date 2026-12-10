@@ -31,7 +31,7 @@ Proyectos C# históricos: **eliminados** del dataset (no comentados).
 
 | Entorno | URL | Indexación |
 |---------|-----|------------|
-| Prod | https://ivamlabs.com | `index, follow` + canonical self |
+| Prod | https://ivam.dev | `index, follow` + canonical self |
 | UAT | https://ivanam2694.github.io/Portafolio/ | `noindex, follow` + canonical → prod |
 
 UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
@@ -39,7 +39,7 @@ UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
 ## CV descargable
 
 - **Ubicación:** `public/cv-ivan-aguilar.pdf`
-- **URL pública prod:** https://ivamlabs.com/cv-ivan-aguilar.pdf
+- **URL pública prod:** https://ivam.dev/cv-ivan-aguilar.pdf
 - **URL UAT:** https://ivanam2694.github.io/Portafolio/cv-ivan-aguilar.pdf
 - Referencia en datos: `userData.cvPath`
 

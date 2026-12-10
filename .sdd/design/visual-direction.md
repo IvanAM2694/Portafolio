@@ -8,7 +8,7 @@
 |----------|-------|
 | Nombre comercial | **IvamDEV** |
 | Nombre personal | Iván Aguilar |
-| Dominio prod | https://ivamlabs.com |
+| Dominio prod | https://ivam.dev |
 | UAT | GitHub Pages (`develop`) |
 
 **Uso en UI:** Navbar y footer muestran **IvamDEV** como marca principal; el hero mantiene el nombre completo para SEO y confianza personal.
