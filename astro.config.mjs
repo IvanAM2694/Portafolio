@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 const site =
   process.env.PUBLIC_SITE_URL ??
   (process.env.ASTRO_ENV === 'prod'
-    ? 'https://ivamlabs.com'
+    ? 'https://ivam.dev'
     : 'https://IvanAM2694.github.io');
 
 const base =
