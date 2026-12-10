@@ -7,7 +7,7 @@ Bitácora operativa. Sin secretos.
 | Entorno | Rama | Build | Deploy | URL | Automatización |
 |---------|------|-------|--------|-----|----------------|
 | UAT | `develop` | GitHub Actions | GitHub Pages | https://ivanam2694.github.io/Portafolio/ | `deploy-uat.yml` |
-| Producción | `main` | GitHub Actions | VPS (rsync SSH) | https://ivamlabs.com | `deploy-prod.yml` |
+| Producción | `main` | GitHub Actions | VPS (rsync SSH) | https://ivam.dev | `deploy-prod.yml` |
 
 ## Flujo Git
 
@@ -35,7 +35,7 @@ npm run preview:uat
 
 - Pages → Source: **GitHub Actions**
 - Environment `github-pages` debe permitir rama `develop`
-- No asignar `ivamlabs.com` como custom domain en Pages (prod usa VPS)
+- No asignar `ivam.dev` como custom domain en Pages (prod usa VPS)
 
 ## Producción — VPS (automático)
 
@@ -92,20 +92,24 @@ Requisitos: Python 3, `paramiko`, acceso SSH local.
 | Parámetro | Valor |
 |-----------|-------|
 | Host | `148.113.180.152` |
-| Puerto SSH | `65535` |
+| Puerto SSH | `22` |
 | App root | `/var/www/portafolio-prod` |
 | Nginx site | `portafolio-prod` |
-| Dominio | `ivamlabs.com` |
+| Dominio | `ivam.dev` (`ivamlabs.com` y `www` redirigen con 301 a `https://ivam.dev`) |
 | Config nginx | `deploy/nginx/portafolio-prod-ssl.conf` (HTTPS + cache) → `.vps/environments/portafolio-prod/nginx.conf` |
 
 Logs locales: `.vps/logs/deploy-prod-prod.log`
 
 ### DNS
 
-| Registro | Tipo | Valor |
-|----------|------|-------|
-| `@` | A | `148.113.180.152` |
-| `www` | A | `148.113.180.152` |
+`ivam.dev` (Cloudflare, proxy activado, SSL *Full (strict)*):
+
+| Registro | Tipo | Valor | Proxy |
+|----------|------|-------|-------|
+| `@` | A | `148.113.180.152` | Proxied |
+| `www` | CNAME | `ivam.dev` | Proxied |
+
+`ivamlabs.com` (GoDaddy): `@` A `148.113.180.152` y `www` CNAME `ivamlabs.com`; el VPS responde con la redirección 301 a `https://ivam.dev`.
 
 ## Checklist pre-deploy prod
 
@@ -113,7 +117,8 @@ Logs locales: `.vps/logs/deploy-prod-prod.log`
 - [ ] `develop` mergeado a `main`
 - [ ] `gh secret list` muestra los 4 secrets obligatorios
 - [ ] Workflow `Deploy Production to VPS` en verde
-- [ ] https://ivamlabs.com responde 200
+- [ ] https://ivam.dev responde 200
+- [ ] https://ivamlabs.com responde 301 a https://ivam.dev/
 
 ## Bitácora
 
@@ -122,4 +127,5 @@ Logs locales: `.vps/logs/deploy-prod-prod.log`
 | 2026-07-06 | prod | CI GitHub Actions + rsync SSH | Reemplaza deploy manual habitual |
 | 2026-07-06 | prod | Fase 2 performance | Avatar local + Astro Image; plantilla Nginx cache `deploy/nginx/` |
 | 2026-07-06 | prod | Nginx cache aplicado | `deploy-prod.py --setup-only`; HTTPS OK; headers verificados |
+| 2026-12-10 | prod | Dominio ivam.dev | ivam.dev con proxy de Cloudflare y certificado Let's Encrypt en el VPS; ivamlabs.com redirige con 301 |
 | 2026-07-06 | prod | Fase 4 Verify | Lighthouse CI en `main` (build prod); `npm run verify` local |
