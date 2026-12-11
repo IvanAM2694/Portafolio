@@ -73,6 +73,7 @@ jobs:
 
       - name: Rsync dist to VPS
         run: |
-          rsync -avz --delete \
+          # --chown keeps the group www-data (design D6); -a alone copies the runner's group.
+          rsync -avz --delete --chown=:www-data \
             -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.VPS_PORT }} -o StrictHostKeyChecking=yes" \
             dist/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/portafolio-prod/"
