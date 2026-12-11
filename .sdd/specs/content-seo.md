@@ -17,7 +17,8 @@ Todo cambio de perfil, experiencia o stack se hace primero en el CV y luego aqu�
 
 ## Experiencia laboral
 
-- Cada entrada: `description` breve + `highlights` opcionales (máximo 4, logros cuantificados).
+- Cada entrada: `description` breve + `highlights` opcionales (máximo 4, logros cuantificados). El primero es el más relevante: es el único visible; el resto se despliega con "Ver N logros más".
+- Línea de tiempo en una sola columna en todos los viewports (revisión UX 2026-12-11).
 - Seis entradas, de la más reciente a la más antigua: Experis Perú, Wedox, WES, iDO Consulting,
   Segurindustria Perú, Pyrus Studio.
 
@@ -32,6 +33,10 @@ Todo cambio de perfil, experiencia o stack se hace primero en el CV y luego aqu�
 
 - Cliente Real Plaza (retail). Stack cloud: **GCP y AWS** (serverless), CI/CD en **Azure DevOps**; no se despliega en Azure.
 - Liderazgo técnico interino del equipo.
+
+## Contacto
+
+- Acción principal: correo (`userData.email`, el mismo del CV) con `mailto:`; secundaria: LinkedIn. GitHub no es canal de contacto; queda en hero y footer.
 
 ## Tecnologías
 
