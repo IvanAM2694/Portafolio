@@ -34,9 +34,7 @@ const metaLine = [
           style="animation-delay: 0.1s"
         >
           <span class="text-white">Hola, soy </span>
-          <span class="text-ivam-accent">{firstName}</span>
-          {lastName && <span class="text-white"> {lastName}</span>}
-          <span class="text-white">.</span>
+          <span class="text-ivam-accent">{firstName}</span>{lastName && <span class="text-white"> {lastName}</span>}<span class="text-white">.</span>
         </h1>
         <p
           class="text-lg sm:text-xl text-ivam-muted mb-2 animate-slide-up"
