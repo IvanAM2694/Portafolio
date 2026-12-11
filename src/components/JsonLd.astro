@@ -22,7 +22,9 @@ const personSchema = {
   knowsAbout: userData.technologies,
   address: {
     "@type": "PostalAddress",
-    addressCountry: userData.location,
+    // Schema.org espera un código ISO 3166-1 en addressCountry; la ciudad va en addressLocality.
+    addressLocality: "Trujillo",
+    addressCountry: "PE",
   },
 };
 
