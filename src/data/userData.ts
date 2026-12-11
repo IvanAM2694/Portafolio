@@ -30,7 +30,6 @@ export interface UserData {
   brandName: string;
   name: string;
   role: string;
-  bio: string;
   heroSummary: string;
   heroEyebrow: string;
   yearsExperience: number;
@@ -48,19 +47,15 @@ export interface UserData {
 export const userData: UserData = {
   brandName: "IvamDEV",
   name: "Iván Aguilar",
-  role: "Software Engineer",
+  role: "Líder Técnico · Full Stack .NET & React",
   cvPath: "/cv-ivan-aguilar.pdf",
-  bio:
-    "Soy un Ingeniero Informático que disfruta transformar ideas en soluciones que ayuden a las personas.\n" +
-    "En estos más de 7 años, la tecnología ha sido mi lenguaje y el liderazgo mi forma de servir: escuchar, guiar y construir junto a mi equipo.\n" +
-    "Sigo buscando proyectos donde pueda aportar mi experiencia, pero también seguir aprendiendo, creciendo y dejando una huella positiva en quienes trabajan conmigo.",
   heroSummary:
-    "Ingeniero Informático con más de 7 años transformando ideas en soluciones útiles con .NET, React y Azure. Combino liderazgo técnico — escuchar, guiar y construir en equipo — con productos que escalan.",
+    "Ingeniero Informático con más de 9 años en desarrollo full stack con .NET y React, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
   heroEyebrow: "Bienvenido a mi portafolio",
-  yearsExperience: 7,
-  heroHighlights: [".NET", "React", "Azure", "PostgreSQL"],
+  yearsExperience: 9,
+  heroHighlights: [".NET", "React", "GCP · AWS", "Azure DevOps", "IA"],
   location: "Trujillo - Perú",
-  linkedIn: "https://www.linkedin.com/in/ivan-hernan-aguilar-marinos-814771107",
+  linkedIn: "https://www.linkedin.com/in/ivan-aguilar-814771107",
   github: "https://github.com/IvanAM2694",
   technologies: [
     "JavaScript",
