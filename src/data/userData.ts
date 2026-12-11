@@ -4,6 +4,8 @@ export interface Experience {
   startDate: string; // Formato: "YYYY-MM" o "YYYY"
   endDate: string | "Presente"; // "Presente" para trabajos actuales
   description: string;
+  /** Logros concretos (idealmente cuantificados). Máximo 4 para no alargar la línea de tiempo. */
+  highlights?: string[];
   technologies?: string[];
   location?: string;
 }
