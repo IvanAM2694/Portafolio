@@ -4,6 +4,8 @@ export interface Experience {
   startDate: string; // Formato: "YYYY-MM" o "YYYY"
   endDate: string | "Presente"; // "Presente" para trabajos actuales
   description: string;
+  /** Logros concretos (idealmente cuantificados). Máximo 4 para no alargar la línea de tiempo. */
+  highlights?: string[];
   technologies?: string[];
   location?: string;
 }
@@ -28,7 +30,6 @@ export interface UserData {
   brandName: string;
   name: string;
   role: string;
-  bio: string;
   heroSummary: string;
   heroEyebrow: string;
   yearsExperience: number;
@@ -46,35 +47,35 @@ export interface UserData {
 export const userData: UserData = {
   brandName: "IvamDEV",
   name: "Iván Aguilar",
-  role: "Software Engineer",
+  role: "Líder Técnico · Full Stack Developer",
   cvPath: "/cv-ivan-aguilar.pdf",
-  bio:
-    "Soy un Ingeniero Informático que disfruta transformar ideas en soluciones que ayuden a las personas.\n" +
-    "En estos más de 7 años, la tecnología ha sido mi lenguaje y el liderazgo mi forma de servir: escuchar, guiar y construir junto a mi equipo.\n" +
-    "Sigo buscando proyectos donde pueda aportar mi experiencia, pero también seguir aprendiendo, creciendo y dejando una huella positiva en quienes trabajan conmigo.",
   heroSummary:
-    "Ingeniero Informático con más de 7 años transformando ideas en soluciones útiles con .NET, React y Azure. Combino liderazgo técnico — escuchar, guiar y construir en equipo — con productos que escalan.",
+    "Ingeniero Informático con más de 9 años en desarrollo full stack con .NET y React, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
   heroEyebrow: "Bienvenido a mi portafolio",
-  yearsExperience: 7,
-  heroHighlights: [".NET", "React", "Azure", "PostgreSQL"],
+  yearsExperience: 9,
+  heroHighlights: [".NET", "React", "GCP · AWS", "Azure DevOps", "IA"],
   location: "Trujillo - Perú",
-  linkedIn: "https://www.linkedin.com/in/ivan-hernan-aguilar-marinos-814771107",
+  linkedIn: "https://www.linkedin.com/in/ivan-aguilar-814771107",
   github: "https://github.com/IvanAM2694",
   technologies: [
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Node.js",
     "C#",
     ".NET",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Angular",
+    "Astro",
     "PHP",
     "Laravel",
-    "Astro",
-    "TailwindCSS",
     "PostgreSQL",
     "SQL Server",
+    "Google Cloud",
+    "AWS",
     "Azure",
-    "Git",
+    "Azure DevOps",
+    "Kubernetes",
+    "Cypress",
+    "Claude",
   ],
   experience: [
     {
@@ -83,64 +84,110 @@ export const userData: UserData = {
       startDate: "2024-10",
       endDate: "Presente",
       description:
-        "Desarrollo full stack en asignación para cliente retail (RealPlaza) vía Experis. Implementación de funcionalidades en .NET y React, modelado y consultas en PostgreSQL, y despliegues en Azure. Trabajo remoto desde Trujillo en equipo ágil.",
+        "Desarrollo full stack para Real Plaza (retail) con .NET 8 y React: APIs REST, microservicios y soluciones serverless en GCP y AWS, con CI/CD en Azure DevOps. Asumí de forma interina el liderazgo técnico del equipo bajo Scrum y Kanban.",
+      highlights: [
+        "Automatización de la emisión de facturas: reducción del 65% del tiempo de emisión, dentro de un módulo de facturación completo (liquidaciones, facturas, boletas y notas de crédito y débito).",
+        "Liderazgo técnico interino: refinamiento funcional con el Product Owner, refinamiento técnico, estimación de historias y modelamiento de datos en PostgreSQL y SQL Server.",
+        "Arquitectura por capas, CQRS, patrón BFF y Dapper; serverless con Cloud Run functions y Pub/Sub en GCP, y Lambda en C# sobre eventos de S3 y CloudWatch en AWS.",
+        "IA aplicada: agentes y skills reutilizables por el equipo que agilizan la entrega; pipelines YAML con xUnit y pruebas E2E con Cypress (POM y Gherkin).",
+      ],
       technologies: [
         "C#",
-        "JavaScript",
-        "TypeScript",
+        ".NET 8",
         "React",
-        ".NET",
-        "Postgres",
-        "Azure",
-        "SQL",
+        "GCP",
+        "AWS",
+        "Dapper",
+        "PostgreSQL",
+        "SQL Server",
+        "Azure DevOps",
+        "xUnit",
+        "Cypress",
       ],
-      location: "Trujillo, Perú (Remoto)",
+      location: "Remoto",
     },
     {
       company: "Wedox",
-      position: "Development Integration Lead",
+      position: "Product Technical Lead / Development Integration Lead",
       startDate: "2021-05",
       endDate: "2024-09",
       description:
-        "Liderazgo de integración y desarrollo en Wedox. Trabajo directo sobre BUPLAT, la plataforma producto de la empresa, con responsabilidades de liderazgo técnico, arquitectura de integraciones y evolución del stack (.NET, React, SAP).",
+        "Liderazgo técnico de BUPLAT, la plataforma BPMS producto de Wedox, y de su equipo bajo Scrum y Kanban: arquitectura, estimación, backlog y asignación de tareas según las fortalezas de cada integrante.",
+      highlights: [
+        "Liberación de las versiones SaaS (más de 200 nuevos clientes en su primer trimestre) y PaaS (clientes corporativos como Asofarma).",
+        "APIs RESTful y microservicios con .NET 8 y .NET Framework que mejoraron la capacidad de respuesta y la disponibilidad.",
+        "Pipelines CI/CD en YAML con Azure DevOps, releases y despliegues en Kubernetes; funciones AWS Lambda en C# e instancias EC2.",
+        "Negociación del alcance ante cambios de requerimientos y resolución de desacuerdos técnicos priorizando el negocio.",
+      ],
       technologies: [
         "C#",
-        ".Net",
-        "React",
-        "JavaScript",
+        ".NET 8",
+        ".NET Framework",
+        "Next.js",
         "OpenUI5",
-        "SQL",
+        "SQL Server",
+        "AWS",
         "Azure",
+        "Kubernetes",
         "Azure DevOps",
-        "SAP ABAP",
+        "Jira",
       ],
-      location: "Trujillo, Perú (Remoto)",
+      location: "Remoto",
     },
     {
       company: "WES",
       position: "BPM Developer",
       startDate: "2021-03",
       endDate: "2021-05",
-      description: "Desarrollo BPM en BIZAGI para cliente SC Johnson",
-      technologies: ["C#", ".Net", "SQL", "BPMN", "BIZAGI"],
-      location: "Trujillo, Perú (Remoto)",
+      description:
+        "Procesos BPM en Bizagi para SC Johnson y empaquetados en C#, liberados para la sucursal de China. Jornada parcial.",
+      technologies: ["Bizagi", "BPMN", "C#", ".NET"],
+      location: "Trujillo, Perú",
     },
     {
       company: "iDO Consulting",
-      position: "Analista de soporte y desarrollo",
+      position: "Analista de Soporte y Desarrollo",
       startDate: "2020-01",
       endDate: "2021-03",
-      description: "Soporte en SAP PI/PO, ECC y CRM para clientes en México ",
-      technologies: ["C#", ".Net", "SQL", "BPMN", "OpenUI5"],
-      location: "Trujillo, Perú (Remoto)",
+      description:
+        "Liberación del primer prototipo de BUPLAT, producto que luego lideré técnicamente en Wedox, y soporte SAP para clientes en México.",
+      highlights: [
+        "Prototipo de BUPLAT con C#, .NET Framework, OpenUI5 y SQL Server.",
+        "Soporte SAP PI/PO, ECC y CRM; Datos Maestros con Farmacias San Pablo.",
+      ],
+      technologies: ["C#", ".NET Framework", "OpenUI5", "SQL Server", "SAP"],
+      location: "Trujillo, Perú",
     },
-    // Agregar más experiencias según tu historial en LinkedIn...
+    {
+      company: "Segurindustria Perú",
+      position: "Analista de Sistemas",
+      startDate: "2018-07",
+      endDate: "2019-12",
+      description:
+        "Liberación y mantenimiento del Sistema de Gestión Web y de dashboards en Power BI.",
+      highlights: [
+        "Reducción del 80% en los tiempos de solicitud y liquidación de viáticos.",
+        "Reducción del 68% en el proceso de órdenes de compra y aprobación de pedidos.",
+      ],
+      technologies: ["ASP.NET MVC 5", "C#", "IBM DB2", "SQL Server", "Power BI"],
+      location: "Trujillo, Perú",
+    },
+    {
+      company: "Pyrus Studio S.A.C.",
+      position: "Desarrollador Web",
+      startDate: "2017-06",
+      endDate: "2018-07",
+      description:
+        "ERP de gestión universitaria y modelado de bases de datos para distintos sitios web.",
+      technologies: ["PHP", "Laravel", "MySQL"],
+      location: "Trujillo, Perú",
+    },
   ],
   projects: [
     {
       name: "VetERP",
       description: "Sistema de gestión para consultorio veterinario.",
-      technologies: ["PHP", "Laravel", "React", "TailwindCSS", "TypeScript"],
+      technologies: ["Laravel 12", "React", "TypeScript", "PostgreSQL", "TailwindCSS", "GitHub Actions"],
       language: "PHP",
       gallery: [
         {
@@ -189,7 +236,7 @@ export const userData: UserData = {
       name: "Peru Ancestral",
       description:
         "Plataforma de turismo ancestral en Perú con reserva de tours y hoteles e integración de pagos IzyPay.",
-      technologies: ["PHP", "Laravel", "React", "TailwindCSS", "TypeScript"],
+      technologies: ["Laravel 11", "React", "TypeScript", "TailwindCSS", "IzyPay"],
       language: "PHP",
     },
     {

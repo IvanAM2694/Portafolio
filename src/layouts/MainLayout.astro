@@ -14,8 +14,8 @@ interface Props {
   ogImage?: string;
 }
 
-const defaultTitle = `${userData.name} — Ingeniero de Software | ${userData.brandName}`;
-const defaultDescription = `Portafolio de ${userData.name} (${userData.brandName}): ${userData.role} con más de 7 años de experiencia en .NET, React, Laravel y Azure. ${userData.location}.`;
+const defaultTitle = `${userData.name} — ${userData.role} | ${userData.brandName}`;
+const defaultDescription = `Portafolio de ${userData.name} (${userData.brandName}): ${userData.role} con más de ${userData.yearsExperience} años de experiencia en .NET y React: APIs, microservicios y serverless sobre GCP y AWS. ${userData.location}.`;
 
 const siteHref = Astro.site?.href ?? `${PROD_SITE}/`;
 const personImage = await getAvatarOgImage(siteHref);
