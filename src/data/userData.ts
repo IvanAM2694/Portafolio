@@ -183,7 +183,7 @@ export const userData: UserData = {
     {
       name: "VetERP",
       description: "Sistema de gestión para consultorio veterinario.",
-      technologies: ["PHP", "Laravel", "React", "TailwindCSS", "TypeScript"],
+      technologies: ["Laravel 12", "React", "TypeScript", "PostgreSQL", "TailwindCSS", "GitHub Actions"],
       language: "PHP",
       gallery: [
         {
@@ -232,7 +232,7 @@ export const userData: UserData = {
       name: "Peru Ancestral",
       description:
         "Plataforma de turismo ancestral en Perú con reserva de tours y hoteles e integración de pagos IzyPay.",
-      technologies: ["PHP", "Laravel", "React", "TailwindCSS", "TypeScript"],
+      technologies: ["Laravel 11", "React", "TypeScript", "TailwindCSS", "IzyPay"],
       language: "PHP",
     },
     {
