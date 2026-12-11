@@ -50,7 +50,7 @@ export const userData: UserData = {
   role: "Líder Técnico · Full Stack Developer",
   cvPath: "/cv-ivan-aguilar.pdf",
   heroSummary:
-    "Ingeniero Informático con más de 9 años en desarrollo full stack con .NET y React, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
+    "Ingeniero Informático con más de 9 años como desarrollador full stack, con tecnologías como .NET, Laravel, React y Angular, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
   heroEyebrow: "Bienvenido a mi portafolio",
   yearsExperience: 9,
   heroHighlights: [".NET", "React", "GCP · AWS", "Azure DevOps", "IA"],
