@@ -10,7 +10,7 @@ Todo cambio de perfil, experiencia o stack se hace primero en el CV y luego aqu�
 
 ## Perfil
 
-- **Cargo (`role`):** `Líder Técnico · Full Stack .NET & React` (hero, meta description, JSON-LD, imagen OG)
+- **Cargo (`role`):** `Líder Técnico · Full Stack Developer` (título, hero, meta description, JSON-LD, imagen OG). El stack (.NET, React) va en el resumen y la descripción, no en el cargo.
 - **Años:** `yearsExperience: 9` (desde jun. 2017); la meta description lo lee de `userData`
 - **LinkedIn:** `https://www.linkedin.com/in/ivan-aguilar-814771107` (el del CV)
 - Campo `bio` eliminado (no se renderizaba)
@@ -72,7 +72,7 @@ UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
 
 ## Meta title (prod, target)
 
-`Iván Aguilar — Líder Técnico · Full Stack .NET & React | IvamDEV` (derivado de `userData.role`)
+`Iván Aguilar — Líder Técnico · Full Stack Developer | IvamDEV` (derivado de `userData.role`)
 
 ## Fase 1 — completada
 

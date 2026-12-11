@@ -34,7 +34,7 @@ const backgroundSvg = `
   <circle cx="980" cy="120" r="180" fill="#06b6d4" opacity="0.06"/>
   <circle cx="1050" cy="520" r="120" fill="#3b82f6" opacity="0.08"/>
   <text x="400" y="240" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="700">Iván Aguilar</text>
-  <text x="400" y="310" fill="#06b6d4" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">Líder Técnico · Full Stack .NET &amp; React</text>
+  <text x="400" y="310" fill="#06b6d4" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">Líder Técnico · Full Stack Developer</text>
   <text x="400" y="370" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="26">.NET · React · GCP · AWS · Azure DevOps</text>
   <text x="400" y="430" fill="#64748b" font-family="Segoe UI, system-ui, sans-serif" font-size="22">ivam.dev</text>
 </svg>`;
