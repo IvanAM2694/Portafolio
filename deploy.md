@@ -83,7 +83,8 @@ Si GitHub Actions falla:
 git checkout main
 git pull origin main
 npm run build:prod
-python .vps/runners/deploy-prod.py --skip-build
+cd ..   # Repositorios/: runners centralizados (Fase 6)
+python .vps/projects/portafolio/runners/deploy-prod.py --skip-build
 ```
 
 Requisitos: Python 3, `paramiko`, acceso SSH local.
@@ -97,9 +98,9 @@ Requisitos: Python 3, `paramiko`, acceso SSH local.
 | App root | `/var/www/portafolio-prod` |
 | Nginx site | `portafolio-prod` |
 | Dominio | `ivam.dev` (`ivamlabs.com` y `www` redirigen con 301 a `https://ivam.dev`) |
-| Config nginx | `deploy/nginx/portafolio-prod-ssl.conf` (HTTPS + cache) → `.vps/environments/portafolio-prod/nginx.conf` |
+| Config nginx | `deploy/nginx/portafolio-prod-ssl.conf` (HTTPS + cache) → `.vps/projects/portafolio/environments/portafolio-prod/nginx.conf` |
 
-Logs locales: `.vps/logs/deploy-prod-prod.log`
+Logs locales: `.vps/projects/portafolio/logs/deploy-prod-prod.log`
 
 ### DNS
 
