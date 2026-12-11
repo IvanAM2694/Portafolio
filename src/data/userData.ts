@@ -35,6 +35,8 @@ export interface UserData {
   yearsExperience: number;
   heroHighlights: string[];
   location: string;
+  /** Correo de contacto público (el mismo que figura en el CV). */
+  email: string;
   linkedIn: string;
   github: string;
   /** Ruta pública al CV. Colocar el archivo en public/cv-ivan-aguilar.pdf */
@@ -55,6 +57,7 @@ export const userData: UserData = {
   yearsExperience: 9,
   heroHighlights: [".NET", "React", "GCP · AWS", "Azure DevOps", "IA"],
   location: "Trujillo - Perú",
+  email: "ivan.am2694@gmail.com",
   linkedIn: "https://www.linkedin.com/in/ivan-aguilar-814771107",
   github: "https://github.com/IvanAM2694",
   technologies: [
