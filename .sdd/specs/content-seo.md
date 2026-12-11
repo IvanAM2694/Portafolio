@@ -72,7 +72,7 @@ UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
 
 ## Meta title (prod, target)
 
-`Iván Aguilar — Ingeniero de Software | IvamDEV`
+`Iván Aguilar — Líder Técnico · Full Stack .NET & React | IvamDEV` (derivado de `userData.role`)
 
 ## Fase 1 — completada
 

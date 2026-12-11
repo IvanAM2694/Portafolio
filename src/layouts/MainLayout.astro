@@ -14,7 +14,7 @@ interface Props {
   ogImage?: string;
 }
 
-const defaultTitle = `${userData.name} — Ingeniero de Software | ${userData.brandName}`;
+const defaultTitle = `${userData.name} — ${userData.role} | ${userData.brandName}`;
 const defaultDescription = `Portafolio de ${userData.name} (${userData.brandName}): ${userData.role} con más de ${userData.yearsExperience} años de experiencia en APIs, microservicios y serverless sobre GCP y AWS. ${userData.location}.`;
 
 const siteHref = Astro.site?.href ?? `${PROD_SITE}/`;
