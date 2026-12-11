@@ -58,9 +58,10 @@ Settings: https://github.com/IvanAM2694/Portafolio/settings/secrets/actions
 | Secret | Obligatorio |
 |--------|-------------|
 | `VPS_HOST` | Sí (`148.113.180.152`) |
-| `VPS_PORT` | Sí (`65535`) |
-| `VPS_USER` | Sí (`ubuntu`) |
-| `VPS_SSH_KEY` | Sí (deploy key sin passphrase) |
+| `VPS_PORT` | Sí (`22`) |
+| `VPS_USER` | Sí (`portafolio-deploy`: dueño de `/var/www/portafolio-prod`, sin sudo) |
+| `VPS_SSH_KEY` | Sí (clave `ci-portafolio`, sin passphrase; en el VPS se instala con `restrict`) |
+| `VPS_KNOWN_HOSTS` | Sí (huella fijada del VPS; el workflow ya no usa `ssh-keyscan`) |
 
 ```powershell
 gh secret list
