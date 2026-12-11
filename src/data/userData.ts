@@ -55,7 +55,7 @@ export const userData: UserData = {
     "Ingeniero Informático con más de 9 años como desarrollador full stack, con tecnologías como .NET, Laravel, React y Angular, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
   heroEyebrow: "Bienvenido a mi portafolio",
   yearsExperience: 9,
-  heroHighlights: [".NET", "React", "GCP · AWS", "Azure DevOps", "IA"],
+  heroHighlights: [".NET", "Laravel", "React", "Angular", "GCP · AWS", "Azure DevOps", "IA"],
   location: "Trujillo - Perú",
   email: "ivan.am2694@gmail.com",
   linkedIn: "https://www.linkedin.com/in/ivan-aguilar-814771107",
