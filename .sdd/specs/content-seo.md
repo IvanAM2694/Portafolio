@@ -2,18 +2,45 @@
 
 > Decisiones de contenido aprobadas.
 
+## Fuente de contenido
+
+El **CV v3** (`D:\IvanAguilar\CV\CV_IVAN_AGUILAR_2026_v3.docx`) es la fuente del contenido
+profesional del sitio (aprobado 2026-12-11, plan `.sdd/plans/cv-v3-portfolio-update.md`).
+Todo cambio de perfil, experiencia o stack se hace primero en el CV y luego aquí.
+
+## Perfil
+
+- **Cargo (`role`):** `Líder Técnico · Full Stack .NET & React` (hero, meta description, JSON-LD, imagen OG)
+- **Años:** `yearsExperience: 9` (desde jun. 2017); la meta description lo lee de `userData`
+- **LinkedIn:** `https://www.linkedin.com/in/ivan-aguilar-814771107` (el del CV)
+- Campo `bio` eliminado (no se renderizaba)
+
 ## Experiencia laboral
+
+- Cada entrada: `description` breve + `highlights` opcionales (máximo 4, logros cuantificados).
+- Seis entradas, de la más reciente a la más antigua: Experis Perú, Wedox, WES, iDO Consulting,
+  Segurindustria Perú, Pyrus Studio.
 
 ### Wedox (única entrada)
 
 - **Empresa:** Wedox
-- **Cargo:** Development Integration Lead
-- **Producto:** BUPLAT — plataforma producto de Wedox; mencionar en description, no como empresa separada
+- **Cargo:** Product Technical Lead / Development Integration Lead
+- **Producto:** BUPLAT — plataforma BPMS producto de Wedox; mencionar en description, no como empresa separada
 - **Periodo:** 2021-05 — 2024-09
 
 ### Experis Perú
 
-- Description: desarrollo full stack en asignación internacional (.NET, React, PostgreSQL, Azure).
+- Cliente Real Plaza (retail). Stack cloud: **GCP y AWS** (serverless), CI/CD en **Azure DevOps**; no se despliega en Azure.
+- Liderazgo técnico interino del equipo.
+
+## Tecnologías
+
+Lista plana curada: C#, .NET, TypeScript, React, Next.js, Angular, Astro, PHP, Laravel,
+PostgreSQL, SQL Server, Google Cloud, AWS, Azure, Azure DevOps, Kubernetes, Cypress, Claude.
+AWS y Azure DevOps usan íconos propios (`customTechIcons.ts`); Next.js y Angular se pintan con
+el color de texto del tema porque su color de marca es negro.
+
+Sin sección de formación por ahora.
 
 ## Proyectos
 
