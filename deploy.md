@@ -111,7 +111,7 @@ Logs locales: `.vps/projects/portafolio/logs/deploy-prod-prod.log`
 | `@` | A | `148.113.180.152` | Proxied |
 | `www` | CNAME | `ivam.dev` | Proxied |
 
-`ivamlabs.com` (GoDaddy): `@` A `148.113.180.152` y `www` CNAME `ivamlabs.com`; el VPS responde con la redirección 301 a `https://ivam.dev`.
+`ivamlabs.com` (DNS en Cloudflare desde 2026-12-11, todos los registros en *DNS only*; registrador GoDaddy hasta su transferencia a Cloudflare): `@` A `148.113.180.152` y `www` CNAME `ivamlabs.com`; el VPS responde con la redirección 301 a `https://ivam.dev`.
 
 ## Checklist pre-deploy prod
 
