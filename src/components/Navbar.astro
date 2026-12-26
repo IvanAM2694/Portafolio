@@ -1,6 +1,7 @@
 ---
 import { userData } from "../data/userData";
 import { navSections } from "../data/navSections";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-ivam-bg/80 backdrop-blur-md border-b border-ivam-border" aria-label="Principal">
@@ -9,7 +10,7 @@ import { navSections } from "../data/navSections";
       <a href="#home" data-nav-link="#home" class="nav-link text-lg sm:text-xl font-bold font-heading text-ivam-heading hover:text-ivam-accent transition-colors">
         {userData.brandName}
       </a>
-      <div class="hidden md:flex space-x-6 lg:space-x-8">
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
         {navSections.map(({ id, label }) => (
           <a
             href={`#${id}`}
@@ -19,8 +20,12 @@ import { navSections } from "../data/navSections";
             {label}
           </a>
         ))}
+        <span class="-ml-2 lg:-ml-4">
+          <ThemeToggle />
+        </span>
       </div>
-      <div class="md:hidden">
+      <div class="flex items-center md:hidden">
+        <ThemeToggle />
         <button
           id="mobile-menu-button"
           type="button"
