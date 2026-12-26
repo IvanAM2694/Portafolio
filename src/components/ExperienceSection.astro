@@ -1,48 +1,34 @@
 ---
-import { userData } from "../data/userData";
+import { getUserData, PRESENT } from "../data/userData";
+import { getLocale, useTranslations } from "../i18n/ui";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const userData = getUserData(locale);
 
 /** Logros visibles por entrada (el más relevante va primero); el resto se despliega con "Ver más" para no alargar la línea de tiempo. */
 const VISIBLE_HIGHLIGHTS = 1;
 
-// Función helper para formatear fechas
+/** "YYYY-MM" → "Ene 2020" / "Jan 2020"; "YYYY" se muestra tal cual. */
 function formatDate(dateStr: string): string {
-  if (dateStr === "Presente") return "Presente";
+  if (dateStr === PRESENT) return t.experience.present;
   const [year, month] = dateStr.split("-");
-  const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-  if (month) {
-    return `${months[parseInt(month) - 1]} ${year}`;
-  }
-  return year;
+  return month ? `${t.experience.months[parseInt(month) - 1]} ${year}` : year;
 }
 
-// Función helper para calcular duración
+/** Duración en años y meses; el empleo actual se mide hasta la fecha del build. */
 function calculateDuration(startDate: string, endDate: string): string {
-  if (endDate === "Presente") {
-    const start = new Date(startDate + "-01");
-    const now = new Date();
-    const months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-    if (years > 0 && remainingMonths > 0) {
-      return `${years} año${years > 1 ? "s" : ""} ${remainingMonths} mes${remainingMonths > 1 ? "es" : ""}`;
-    } else if (years > 0) {
-      return `${years} año${years > 1 ? "s" : ""}`;
-    }
-    return `${remainingMonths} mes${remainingMonths > 1 ? "es" : ""}`;
-  }
-  
   const start = new Date(startDate + "-01");
-  const end = new Date(endDate + "-01");
+  const end = endDate === PRESENT ? new Date() : new Date(endDate + "-01");
   const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
   const years = Math.floor(months / 12);
   const remainingMonths = months % 12;
-  
+
   if (years > 0 && remainingMonths > 0) {
-    return `${years} año${years > 1 ? "s" : ""} ${remainingMonths} mes${remainingMonths > 1 ? "es" : ""}`;
-  } else if (years > 0) {
-    return `${years} año${years > 1 ? "s" : ""}`;
+    return `${t.experience.years(years)} ${t.experience.monthsCount(remainingMonths)}`;
   }
-  return `${remainingMonths} mes${remainingMonths > 1 ? "es" : ""}`;
+  if (years > 0) return t.experience.years(years);
+  return t.experience.monthsCount(remainingMonths);
 }
 ---
 
@@ -50,7 +36,7 @@ function calculateDuration(startDate: string, endDate: string): string {
   <div class="max-w-7xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
       <span class="text-gradient-heading">
-        Experiencia Laboral
+        {t.experience.title}
       </span>
     </h2>
     
@@ -74,7 +60,7 @@ function calculateDuration(startDate: string, endDate: string): string {
             >
               <!-- Timeline Dot -->
               <div class="absolute left-4 top-8 transform -translate-x-1/2 w-4 h-4 bg-ivam-accent rounded-full border-4 border-ivam-bg z-10 shadow-lg shadow-ivam-glow/50">
-                {exp.endDate === "Presente" && (
+                {exp.endDate === PRESENT && (
                   <div class="absolute inset-0 bg-ivam-accent rounded-full animate-ping"></div>
                 )}
               </div>
@@ -123,8 +109,8 @@ function calculateDuration(startDate: string, endDate: string): string {
                   {extraHighlights.length > 0 && (
                     <details class="group/more mb-4">
                       <summary class="inline-flex min-h-[44px] list-none [&::-webkit-details-marker]:hidden cursor-pointer items-center gap-1 text-sm font-medium text-ivam-accent hover:underline">
-                        <span class="group-open/more:hidden">Ver {extraHighlights.length} logros más</span>
-                        <span class="hidden group-open/more:inline">Ver menos</span>
+                        <span class="group-open/more:hidden">{t.experience.showMore(extraHighlights.length)}</span>
+                        <span class="hidden group-open/more:inline">{t.experience.showLess}</span>
                       </summary>
                       <ul class="mt-2 space-y-2 text-sm text-ivam-text/90">
                         {extraHighlights.map((highlight) => (

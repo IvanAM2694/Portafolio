@@ -1,0 +1,21 @@
+---
+/** The single-page portfolio, rendered once per locale (src/pages/index.astro, src/pages/en/index.astro). */
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "./Navbar.astro";
+import HeroSection from "./HeroSection.astro";
+import ExperienceSection from "./ExperienceSection.astro";
+import TechStackSection from "./TechStackSection.astro";
+import ProjectsSection from "./ProjectsSection.astro";
+import ContactSection from "./ContactSection.astro";
+import Footer from "./Footer.astro";
+---
+
+<MainLayout>
+  <Navbar />
+  <HeroSection />
+  <ExperienceSection />
+  <ProjectsSection />
+  <TechStackSection />
+  <ContactSection />
+  <Footer />
+</MainLayout>

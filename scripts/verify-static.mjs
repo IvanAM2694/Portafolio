@@ -15,10 +15,12 @@ const dist = join(root, "dist");
 
 const requiredFiles = [
   "index.html",
+  "en/index.html",
   "robots.txt",
   "sitemap.xml",
   "favicon.svg",
   "cv-ivan-aguilar.pdf",
+  "cv-ivan-aguilar-en.pdf",
 ];
 
 let failed = false;
@@ -44,19 +46,30 @@ for (const file of requiredFiles) {
   check(file, existsSync(path), existsSync(path) ? `${statSync(path).size} bytes` : "missing");
 }
 
-const html = readFileSync(join(dist, "index.html"), "utf8");
+const pages = [
+  { file: "index.html", lang: "es", canonical: "https://ivam.dev/", cvLabel: "Descargar CV", cvFile: "cv-ivan-aguilar.pdf" },
+  { file: "en/index.html", lang: "en", canonical: "https://ivam.dev/en/", cvLabel: "Download CV", cvFile: "cv-ivan-aguilar-en.pdf" },
+];
 
-if (profile === "uat") {
-  check("meta robots noindex (UAT)", /noindex/i.test(html));
-} else {
-  check("meta robots index (prod)", /index,\s*follow/i.test(html));
-  check("sin noindex (prod)", !/noindex/i.test(html));
+for (const page of pages) {
+  const html = readFileSync(join(dist, page.file), "utf8");
+  const tag = `[${page.lang}]`;
+
+  if (profile === "uat") {
+    check(`${tag} meta robots noindex (UAT)`, /noindex/i.test(html));
+  } else {
+    check(`${tag} meta robots index (prod)`, /index,\s*follow/i.test(html));
+    check(`${tag} sin noindex (prod)`, !/noindex/i.test(html));
+  }
+
+  check(`${tag} <html lang>`, html.includes(`<html lang="${page.lang}"`));
+  check(`${tag} canonical`, html.includes(`<link rel="canonical" href="${page.canonical}"`));
+  check(`${tag} hreflang es/en/x-default`, ["es", "en", "x-default"].every((l) => html.includes(`hreflang="${l}"`)));
+  check(`${tag} og:image`, html.includes("og:image"));
+  check(`${tag} JSON-LD Person`, html.includes('"@type":"Person"') || html.includes('"@type": "Person"'));
+  check(`${tag} ${page.cvLabel}`, html.includes(page.cvLabel));
+  check(`${tag} enlace al CV del idioma`, html.includes(page.cvFile));
 }
-
-check("canonical ivam.dev", html.includes("https://ivam.dev/"));
-check("og:image", html.includes("og:image"));
-check("JSON-LD Person", html.includes('"@type":"Person"') || html.includes('"@type": "Person"'));
-check("Descargar CV", html.includes("Descargar CV"));
 
 const astroDir = join(dist, "_astro");
 check("_astro/ generado", existsSync(astroDir));
