@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T23:05:57+00:00",
+  "generatedAt": "2026-12-26T23:10:54+00:00",
   "title": "Design System: IvamDEV",
   "extensions": {
     "colorMeta": {
@@ -341,6 +341,11 @@
         "name": "ambient-tinted",
         "value": "0 10px 15px -3px rgb(var(--c-glow) / 0.1), 0 4px 6px -4px rgb(var(--c-glow) / 0.1)",
         "purpose": "Tarjetas al pasar el cursor; cian en oscuro, slate en claro."
+      },
+      {
+        "name": "ambient-tinted-strong",
+        "value": "0 10px 15px -3px rgb(var(--c-glow) / 0.3), 0 4px 6px -4px rgb(var(--c-glow) / 0.3)",
+        "purpose": "Botón primario al pasar el cursor y anillo del avatar."
       }
     ],
     "motion": [
@@ -391,7 +396,7 @@
       "refersTo": "button-primary",
       "description": "Acción principal, una por vista (Descargar CV, Escribir un correo).",
       "html": "<button class=\"ds-btn-primary\">Descargar CV</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms,border-color 150ms;background:rgb(var(--c-action, 14 116 144));color:#fff;border:0;} .ds-btn-primary:hover{background:rgb(var(--c-action-hover, 8 145 178));} .ds-btn-primary:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-primary:active{background:rgb(var(--c-action, 14 116 144));}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:all 150ms cubic-bezier(0.4,0,0.2,1);background:rgb(var(--c-action, 14 116 144));color:#fff;border:0;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);} .ds-btn-primary:hover{transform:scale(1.05);box-shadow:0 10px 15px -3px rgb(var(--c-glow, 6 182 212) / 0.3),0 4px 6px -4px rgb(var(--c-glow, 6 182 212) / 0.3);background:rgb(var(--c-action-hover, 8 145 178));} .ds-btn-primary:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-primary:active{background:rgb(var(--c-action, 14 116 144));}"
     },
     {
       "name": "Secondary Button",
@@ -399,7 +404,7 @@
       "refersTo": "button-secondary",
       "description": "Acción alternativa junto a la primaria (LinkedIn en contacto).",
       "html": "<button class=\"ds-btn-secondary\">LinkedIn</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms,border-color 150ms;background:rgb(var(--c-surface, 20 26 34));color:rgb(var(--c-heading, 255 255 255));border:1px solid rgb(var(--c-border, 30 41 59));} .ds-btn-secondary:hover{background:rgb(var(--c-border, 30 41 59));} .ds-btn-secondary:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-secondary:active{background:rgb(var(--c-surface, 20 26 34));}"
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:all 150ms cubic-bezier(0.4,0,0.2,1);background:rgb(var(--c-surface, 20 26 34));color:rgb(var(--c-heading, 255 255 255));border:1px solid rgb(var(--c-border, 30 41 59));} .ds-btn-secondary:hover{transform:scale(1.05);background:rgb(var(--c-border, 30 41 59));} .ds-btn-secondary:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-secondary:active{background:rgb(var(--c-surface, 20 26 34));}"
     },
     {
       "name": "Outline Button",
@@ -407,7 +412,7 @@
       "refersTo": "button-outline",
       "description": "Navegación secundaria en el hero (Ver proyectos).",
       "html": "<button class=\"ds-btn-outline\">Ver proyectos <span aria-hidden=\"true\">&rarr;</span></button>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms,border-color 150ms;background:transparent;color:rgb(var(--c-heading, 255 255 255));border:1px solid rgb(var(--c-border, 30 41 59));} .ds-btn-outline:hover{background:rgb(var(--c-surface, 20 26 34));} .ds-btn-outline:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-outline:active{background:transparent;}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;cursor:pointer;transition:all 150ms cubic-bezier(0.4,0,0.2,1);background:transparent;color:rgb(var(--c-heading, 255 255 255));border:1px solid rgb(var(--c-border, 30 41 59));} .ds-btn-outline:hover{transform:scale(1.05);background:rgb(var(--c-surface, 20 26 34));} .ds-btn-outline:focus-visible{outline:2px solid rgb(var(--c-accent, 6 182 212));outline-offset:2px;} .ds-btn-outline:active{background:transparent;}"
     },
     {
       "name": "Chip",
@@ -421,9 +426,9 @@
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Unidad del expediente: experiencia, proyecto, tecnología, contacto. Hover silencioso: solo el borde y el título pasan a cian.",
+      "description": "Unidad del expediente: experiencia, proyecto, tecnología, contacto. Hover: escala 1,02, sombra teñida y borde y título en cian.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">VetERP</h3><p class=\"ds-card-body\">Sistema de gestión para consultorio veterinario.</p><span class=\"ds-chip\">Laravel 12</span></article>",
-      "css": ".ds-card{background:rgb(var(--c-surface, 20 26 34) / 0.8);border:1px solid rgb(var(--c-border, 30 41 59));border-radius:8px;padding:24px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);transition:border-color 150ms cubic-bezier(0.4,0,0.2,1);} .ds-card:hover{border-color:rgb(var(--c-accent, 6 182 212));} .ds-card:hover .ds-card-title{color:rgb(var(--c-accent, 6 182 212));} .ds-card:focus-within{border-color:rgb(var(--c-accent, 6 182 212));} .ds-card-title{margin:0 0 16px;font:600 1.25rem/1.4 Outfit, system-ui, sans-serif;color:rgb(var(--c-heading, 255 255 255));transition:color 150ms;} .ds-card-body{margin:0 0 16px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;color:rgb(var(--c-text, 226 232 240));} .ds-chip{display:inline-flex;padding:4px 12px;border-radius:9999px;font:400 0.75rem/1rem \"Source Sans 3\", system-ui, sans-serif;background:var(--tag-bg, rgb(6 182 212 / 0.2));color:var(--tag-text, rgb(103 232 249));border:1px solid var(--tag-border, rgb(6 182 212 / 0.3));}"
+      "css": ".ds-card{background:rgb(var(--c-surface, 20 26 34) / 0.8);border:1px solid rgb(var(--c-border, 30 41 59));border-radius:8px;padding:24px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);transition:all 150ms cubic-bezier(0.4,0,0.2,1);} .ds-card:hover{transform:scale(1.02);box-shadow:0 10px 15px -3px rgb(var(--c-glow, 6 182 212) / 0.1),0 4px 6px -4px rgb(var(--c-glow, 6 182 212) / 0.1);border-color:rgb(var(--c-accent, 6 182 212));} .ds-card:hover .ds-card-title{color:rgb(var(--c-accent, 6 182 212));} .ds-card:focus-within{border-color:rgb(var(--c-accent, 6 182 212));} .ds-card-title{margin:0 0 16px;font:600 1.25rem/1.4 Outfit, system-ui, sans-serif;color:rgb(var(--c-heading, 255 255 255));transition:color 150ms;} .ds-card-body{margin:0 0 16px;font:400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif;color:rgb(var(--c-text, 226 232 240));} .ds-chip{display:inline-flex;padding:4px 12px;border-radius:9999px;font:400 0.75rem/1rem \"Source Sans 3\", system-ui, sans-serif;background:var(--tag-bg, rgb(6 182 212 / 0.2));color:var(--tag-text, rgb(103 232 249));border:1px solid var(--tag-border, rgb(6 182 212 / 0.3));}"
     },
     {
       "name": "Navigation",
@@ -452,12 +457,12 @@
   ],
   "narrative": {
     "northStar": "El Expediente de Ingeniería",
-    "overview": "El sitio es un expediente: cada tarjeta es una prueba que respalda una afirmación del perfil (un logro cuantificado, un proyecto entregado, una tecnología dominada). La evidencia lidera y el cromado se retira. Nada en la interfaz compite con el contenido: el color, la sombra y el movimiento existen para ordenar la lectura y señalar lo accionable, no para decorar.\n\nLa base es una paleta tecnológica sobria sobre una cuadrícula fina que evoca papel de ingeniería. El cian es el único acento con voz propia y se reserva para lo que importa: el nombre en el hero, los enlaces, el estado activo y el foco. Hay dos temas, oscuro (la identidad de marca) y claro, compuestos por separado: el claro no es una inversión del oscuro.\n\nLos componentes son **silenciosos**: responden al cursor con una señal precisa y contenida (un cambio de borde o de color), nunca con espectáculo. Se rechazan el púrpura genérico sobre oscuro, el glassmorphism pesado, los emojis como iconografía y las animaciones constantes (`.sdd/design/visual-direction.md`).",
+    "overview": "El sitio es un expediente: cada tarjeta es una prueba que respalda una afirmación del perfil (un logro cuantificado, un proyecto entregado, una tecnología dominada). La evidencia lidera y el cromado se retira. Nada en la interfaz compite con el contenido: el color, la sombra y el movimiento existen para ordenar la lectura y señalar lo accionable, no para decorar.\n\nLa base es una paleta tecnológica sobria sobre una cuadrícula fina que evoca papel de ingeniería. El cian es el único acento con voz propia y se reserva para lo que importa: el nombre en el hero, los enlaces, el estado activo y el foco. Hay dos temas, oscuro (la identidad de marca) y claro, compuestos por separado: el claro no es una inversión del oscuro.\n\nLos componentes son **precisos y responsivos**: al pasar el cursor, la tarjeta se eleva un poco, su sombra toma el tinte del tema y su borde pasa a Cian Técnico; los botones crecen levemente. Es una señal clara y breve, nunca un espectáculo. Se rechazan el púrpura genérico sobre oscuro, el glassmorphism pesado, los emojis como iconografía y las animaciones constantes (`.sdd/design/visual-direction.md`).",
     "keyCharacteristics": [
       "Evidencia primero: tarjetas de contenido, sin adornos que no informen.",
       "Un solo acento con voz: Cian Técnico.",
       "Dos temas compuestos por separado, oscuro por defecto de marca.",
-      "Respuesta al cursor silenciosa: borde y color, no escala.",
+      "Respuesta al cursor precisa: elevación leve, sombra teñida y borde cian.",
       "Cuadrícula de fondo como única textura."
     ],
     "rules": [
@@ -477,8 +482,8 @@
         "section": "colors"
       },
       {
-        "name": "The Quiet Response Rule",
-        "body": "La respuesta al cursor es un cambio de borde o de color. Las sombras crecen apenas o nada; los halos de color sin desplazamiento son decoración y no se agregan.",
+        "name": "The Measured Lift Rule",
+        "body": "La respuesta al cursor combina tres señales y ninguna más: escala leve (1,02 en tarjetas de contenido, 1,05 en tarjetas de tecnología y botones, 1,1 en iconos de tecnología), sombra teñida con el rol `glow` y borde en Cian Técnico. No se agregan rotaciones, rebotes ni halos sin desplazamiento.",
         "section": "elevation"
       }
     ],
@@ -486,14 +491,14 @@
       "**Do** usar solo roles semánticos (`text-ivam-heading`, `bg-ivam-surface`, `text-ivam-accent`) en los componentes.",
       "**Do** verificar el contraste AA en ambos temas antes de introducir un par de colores nuevo.",
       "**Do** mantener 48px de objetivo táctil mínimo en todo control.",
-      "**Do** responder al cursor con borde o color: el borde de la tarjeta pasa a Cian Técnico (#06b6d4 / #0e7490).",
+      "**Do** responder al cursor con las tres señales de The Measured Lift Rule: escala leve (1,02 / 1,05 / 1,1), sombra teñida y borde en Cian Técnico (#06b6d4 / #0e7490).",
       "**Do** respaldar cada bloque con evidencia real (logros cuantificados, capturas reales).",
       "**Do** respetar `prefers-reduced-motion` en todo movimiento nuevo."
     ],
     "donts": [
       "**Don't** escribir colores crudos (`text-white`, `cyan-300`, hex) en los componentes.",
       "**Don't** usar #06b6d4 como texto en tema claro.",
-      "**Don't** escalar tarjetas ni botones al pasar el cursor, ni agregar halos de color sin desplazamiento.",
+      "**Don't** exceder esas escalas ni agregar rotaciones, rebotes o halos de color sin desplazamiento.",
       "**Don't** introducir un segundo acento, púrpura, glassmorphism pesado ni emojis como iconos.",
       "**Don't** anidar tarjetas.",
       "**Don't** usar gradientes fuera de los titulares de sección y la línea de tiempo."
@@ -502,6 +507,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "549aa7898e9c311432b8be30aa2ca5af104490b3eb5dfe2ca67aeb24e36bfb56"
+    "digest": "b76664b7010787c4abd68b6218b9384655c98e6b19fa03f5742ed5adf0d5a753"
   }
 }

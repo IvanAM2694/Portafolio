@@ -116,13 +116,13 @@ El sitio es un expediente: cada tarjeta es una prueba que respalda una afirmaci�
 
 La base es una paleta tecnológica sobria sobre una cuadrícula fina que evoca papel de ingeniería. El cian es el único acento con voz propia y se reserva para lo que importa: el nombre en el hero, los enlaces, el estado activo y el foco. Hay dos temas, oscuro (la identidad de marca) y claro, compuestos por separado: el claro no es una inversión del oscuro.
 
-Los componentes son **silenciosos**: responden al cursor con una señal precisa y contenida (un cambio de borde o de color), nunca con espectáculo. Se rechazan el púrpura genérico sobre oscuro, el glassmorphism pesado, los emojis como iconografía y las animaciones constantes (`.sdd/design/visual-direction.md`).
+Los componentes son **precisos y responsivos**: al pasar el cursor, la tarjeta se eleva un poco, su sombra toma el tinte del tema y su borde pasa a Cian Técnico; los botones crecen levemente. Es una señal clara y breve, nunca un espectáculo. Se rechazan el púrpura genérico sobre oscuro, el glassmorphism pesado, los emojis como iconografía y las animaciones constantes (`.sdd/design/visual-direction.md`).
 
 **Key Characteristics:**
 - Evidencia primero: tarjetas de contenido, sin adornos que no informen.
 - Un solo acento con voz: Cian Técnico.
 - Dos temas compuestos por separado, oscuro por defecto de marca.
-- Respuesta al cursor silenciosa: borde y color, no escala.
+- Respuesta al cursor precisa: elevación leve, sombra teñida y borde cian.
 - Cuadrícula de fondo como única textura.
 
 ## Colors
@@ -195,10 +195,11 @@ Profundidad por capas tonales: la superficie (tarjeta) se separa del lienzo por 
 **Shadow Vocabulary:**
 - **Ambiental** (`0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`): tarjetas y botones en reposo.
 - **Ambiental teñida** (la misma geometría, teñida con el rol `glow` al 10%: cian en oscuro, slate en claro): tarjetas al pasar el cursor.
+- **Ambiental teñida fuerte** (la misma geometría, rol `glow` al 30%): botón primario al pasar el cursor y anillo del avatar.
 
 Desenfoque de fondo solo donde el contenido pasa por debajo: navbar (12px) y tarjetas (4px) sobre la cuadrícula.
 
-**The Quiet Response Rule.** La respuesta al cursor es un cambio de borde o de color. Las sombras crecen apenas o nada; los halos de color sin desplazamiento son decoración y no se agregan.
+**The Measured Lift Rule.** La respuesta al cursor combina tres señales y ninguna más: escala leve (1,02 en tarjetas de contenido, 1,05 en tarjetas de tecnología y botones, 1,1 en iconos de tecnología), sombra teñida con el rol `glow` y borde en Cian Técnico. No se agregan rotaciones, rebotes ni halos sin desplazamiento.
 
 ## Shapes
 
@@ -210,14 +211,12 @@ Desenfoque de fondo solo donde el contenido pasa por debajo: navbar (12px) y tar
 
 ## Components
 
-**Estado actual frente a la dirección.** El código todavía escala tarjetas (`hover:scale-[1.02]`, `hover:scale-105`), botones (`hover:scale-105`) e iconos de tecnología (`group-hover:scale-110`), y suma halos teñidos al pasar el cursor. Eso contradice The Quiet Response Rule y queda como trabajo pendiente; lo que sigue describe la dirección confirmada.
-
 ### Buttons
 
 Contenidos y firmes: un rectángulo de 8px y 48px de alto mínimo, con relleno de 12px por 24px.
-- **Primario:** fondo Verde Azulado de Acción, texto blanco. Hover: fondo más claro en oscuro, más profundo en claro. Uno por vista: "Descargar CV" en el hero, "Escribir un correo" en contacto.
-- **Secundario:** fondo de superficie, borde, texto `heading`. Hover: fondo del color del borde.
-- **Outline:** transparente con borde, texto `heading`. Hover: fondo de superficie.
+- **Primario:** fondo Verde Azulado de Acción, texto blanco y sombra ambiental. Hover: fondo más claro en oscuro y más profundo en claro, sombra teñida fuerte y escala 1,05. Uno por vista: "Descargar CV" en el hero, "Escribir un correo" en contacto.
+- **Secundario:** fondo de superficie, borde, texto `heading`. Hover: fondo del color del borde y escala 1,05.
+- **Outline:** transparente con borde, texto `heading`. Hover: fondo de superficie y escala 1,05.
 - Foco: anillo visible del navegador sobre el color del tema.
 
 ### Chips
@@ -226,7 +225,7 @@ Etiquetas de tecnología y de fechas: píldora con relleno de 4px por 12px, text
 
 ### Cards
 
-La unidad del expediente. Superficie con 80% de opacidad sobre la cuadrícula, borde de 1px, 8px de radio y 24px de relleno (20px en la experiencia en móvil). Hover: el borde pasa a Cian Técnico y el título de la tarjeta también. Nunca hay tarjetas dentro de tarjetas.
+La unidad del expediente. Superficie con 80% de opacidad sobre la cuadrícula, borde de 1px, 8px de radio y 24px de relleno (20px en la experiencia en móvil). Hover: escala 1,02 (1,05 en las tarjetas de tecnología, cuyo icono crece a 1,1), sombra teñida al 10% y borde y título en Cian Técnico. Nunca hay tarjetas dentro de tarjetas.
 
 ### Navigation
 
@@ -250,14 +249,14 @@ Visor de pantalla completa (`<dialog>`) siempre oscuro, en ambos temas (`data-th
 - **Do** usar solo roles semánticos (`text-ivam-heading`, `bg-ivam-surface`, `text-ivam-accent`) en los componentes.
 - **Do** verificar el contraste AA en ambos temas antes de introducir un par de colores nuevo.
 - **Do** mantener 48px de objetivo táctil mínimo en todo control.
-- **Do** responder al cursor con borde o color: el borde de la tarjeta pasa a Cian Técnico (#06b6d4 / #0e7490).
+- **Do** responder al cursor con las tres señales de The Measured Lift Rule: escala leve (1,02 / 1,05 / 1,1), sombra teñida y borde en Cian Técnico (#06b6d4 / #0e7490).
 - **Do** respaldar cada bloque con evidencia real (logros cuantificados, capturas reales).
 - **Do** respetar `prefers-reduced-motion` en todo movimiento nuevo.
 
 ### Don't:
 - **Don't** escribir colores crudos (`text-white`, `cyan-300`, hex) en los componentes.
 - **Don't** usar #06b6d4 como texto en tema claro.
-- **Don't** escalar tarjetas ni botones al pasar el cursor, ni agregar halos de color sin desplazamiento.
+- **Don't** exceder esas escalas ni agregar rotaciones, rebotes o halos de color sin desplazamiento.
 - **Don't** introducir un segundo acento, púrpura, glassmorphism pesado ni emojis como iconos.
 - **Don't** anidar tarjetas.
 - **Don't** usar gradientes fuera de los titulares de sección y la línea de tiempo.
