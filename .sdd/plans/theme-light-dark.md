@@ -101,7 +101,7 @@ Todos los pares de texto pasan AA en ambos temas. Los bordes (1,2–1,4:1) son d
    `localStorage('theme')` si existe → si no, `prefers-color-scheme` → si no, `dark`.
 4. **Selector:** botón en `Navbar.astro` (escritorio, junto a los enlaces; móvil, dentro del menú o junto al botón de menú).
    - Dos estados (claro/oscuro). Ícono sol/luna SVG, objetivo táctil de 48 px como el resto de la nav.
-   - `aria-label` descriptivo ("Cambiar a tema claro") y `aria-pressed`.
+   - `aria-label` que nombra la acción ("Cambiar a tema claro" / "Cambiar a tema oscuro"), igual que el botón de menú. Se descartó `aria-pressed`: combinado con una etiqueta que cambia, el lector anuncia un estado contradictorio.
    - Al hacer clic: cambia `data-theme`, guarda en `localStorage`. Si el visitante nunca eligió, el sitio sigue el cambio de tema del sistema en vivo.
    - Transición de color de 150–200 ms en `background-color`/`color`, desactivada con `prefers-reduced-motion`.
 5. **`theme-color`:** dos `<meta>` con `media="(prefers-color-scheme: …)"`, y el script actualiza el valor cuando el visitante elige manualmente.
@@ -120,6 +120,8 @@ Rama: `feature/theme-light-dark` desde `develop` actualizada. Cada unidad es un 
 | 5 | Documentación | `.sdd/design/visual-direction.md` | Tokens de ambos temas y reglas registrados |
 
 Estimación: 150–250 líneas cambiadas, un PR revisable.
+
+> Ejecución: las unidades 1 y 2 se entregaron en un solo commit, porque `base.css` mezclaba tokens y clases de componentes; la paridad del tema oscuro se verificó sobre el conjunto.
 
 ### Riesgos
 
