@@ -57,7 +57,7 @@ function calculateDuration(startDate: string, endDate: string): string {
     <!-- Timeline Container: una sola columna en todos los viewports para aprovechar el ancho -->
     <div class="relative max-w-4xl mx-auto">
       <!-- Vertical Line -->
-      <div class="absolute left-4 w-1 h-full bg-gradient-to-b from-cyan-500 via-blue-500 to-cyan-500"></div>
+      <div class="absolute left-4 w-1 h-full bg-gradient-to-b from-ivam-accent via-ivam-accent-2 to-ivam-accent"></div>
 
       <!-- Timeline Items -->
       <div class="space-y-10 md:space-y-12">
@@ -73,7 +73,7 @@ function calculateDuration(startDate: string, endDate: string): string {
               style={`animation-delay: ${index * 0.15}s`}
             >
               <!-- Timeline Dot -->
-              <div class="absolute left-4 top-8 transform -translate-x-1/2 w-4 h-4 bg-ivam-accent rounded-full border-4 border-ivam-bg z-10 shadow-lg shadow-cyan-500/50">
+              <div class="absolute left-4 top-8 transform -translate-x-1/2 w-4 h-4 bg-ivam-accent rounded-full border-4 border-ivam-bg z-10 shadow-lg shadow-ivam-glow/50">
                 {exp.endDate === "Presente" && (
                   <div class="absolute inset-0 bg-ivam-accent rounded-full animate-ping"></div>
                 )}
@@ -93,7 +93,7 @@ function calculateDuration(startDate: string, endDate: string): string {
                   </div>
                   
                   <!-- Position & Company -->
-                  <h3 class="text-lg sm:text-xl font-semibold text-white mb-1 group-hover:text-ivam-accent transition-colors">
+                  <h3 class="text-lg sm:text-xl font-semibold text-ivam-heading mb-1 group-hover:text-ivam-accent transition-colors">
                     {exp.position}
                   </h3>
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">

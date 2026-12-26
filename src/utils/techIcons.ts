@@ -37,16 +37,14 @@ const SIMPLE_ICON_MAP: Record<string, SimpleIcon> = {
 };
 
 /**
- * Marcas cuyo color oficial es negro o casi negro: sobre el fondo oscuro del sitio
- * serían invisibles, así que se pintan con el color de texto del tema (ivam.text).
+ * Marcas cuyo color oficial es negro o casi negro: en el tema oscuro serían
+ * invisibles, así que se pintan con el color de texto del tema (ivam.text),
+ * que se adapta a claro y oscuro.
  */
-const HEX_OVERRIDES: Record<string, string> = {
-  "Next.js": "E2E8F0",
-  Angular: "E2E8F0",
-};
+const THEMED_ICONS = new Set(["Next.js", "Angular"]);
 
 function fromSimpleIcon(name: string, icon: SimpleIcon): TechIconData {
-  return { title: icon.title, path: icon.path, hex: HEX_OVERRIDES[name] ?? icon.hex };
+  return { title: icon.title, path: icon.path, hex: icon.hex, themed: THEMED_ICONS.has(name) };
 }
 
 export function getTechIcon(name: string): TechIconData | undefined {

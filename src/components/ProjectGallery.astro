@@ -35,9 +35,12 @@ const galleries = await Promise.all(
 );
 ---
 
+<!-- data-theme="dark" pins the viewer to the dark palette in both site themes:
+     screenshots read best on a dark stage (image-viewer convention). -->
 <dialog
   id="project-gallery"
   class="gallery-dialog"
+  data-theme="dark"
   aria-labelledby="project-gallery-title"
 >
   <div class="flex h-full min-h-0 flex-col bg-ivam-bg text-ivam-text">
@@ -46,7 +49,7 @@ const galleries = await Promise.all(
       <button
         type="button"
         data-gallery-close
-        class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg text-ivam-muted transition-colors hover:bg-ivam-surface hover:text-white"
+        class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg text-ivam-muted transition-colors hover:bg-ivam-surface hover:text-ivam-heading"
         aria-label="Cerrar galería"
       >
         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -63,7 +66,7 @@ const galleries = await Promise.all(
         <button
           type="button"
           data-gallery-prev
-          class="absolute left-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-white transition-colors hover:border-ivam-accent hover:text-ivam-accent"
+          class="absolute left-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-ivam-heading transition-colors hover:border-ivam-accent hover:text-ivam-accent"
           aria-label="Imagen anterior"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -81,7 +84,7 @@ const galleries = await Promise.all(
         <button
           type="button"
           data-gallery-next
-          class="absolute right-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-white transition-colors hover:border-ivam-accent hover:text-ivam-accent"
+          class="absolute right-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-ivam-heading transition-colors hover:border-ivam-accent hover:text-ivam-accent"
           aria-label="Imagen siguiente"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -91,13 +94,13 @@ const galleries = await Promise.all(
       </div>
 
       <aside class="flex flex-col gap-4 overflow-auto border-t border-ivam-border p-5 sm:p-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:p-8">
-        <h2 id="project-gallery-title" class="font-heading text-2xl font-semibold text-white sm:text-3xl"></h2>
+        <h2 id="project-gallery-title" class="font-heading text-2xl font-semibold text-ivam-heading sm:text-3xl"></h2>
         <p id="project-gallery-caption" class="leading-relaxed text-ivam-muted"></p>
         <p id="project-gallery-count" class="text-sm font-medium tracking-wide text-ivam-accent" aria-live="polite"></p>
         <div id="project-gallery-dots" class="flex flex-wrap gap-2" aria-label="Imágenes del proyecto"></div>
         <a
           id="project-gallery-link"
-          class="mt-auto hidden min-h-12 items-center gap-2 text-ivam-accent transition-colors hover:text-cyan-300"
+          class="mt-auto hidden min-h-12 items-center gap-2 text-ivam-accent transition-colors hover:text-ivam-accent-hover"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -232,8 +235,8 @@ const galleries = await Promise.all(
     margin: 0;
     padding: 0;
     border: 0;
-    background: #0b0f14;
-    color: #e2e8f0;
+    background: rgb(var(--c-bg));
+    color: rgb(var(--c-text));
   }
 
   .gallery-dialog::backdrop {
@@ -248,7 +251,7 @@ const galleries = await Promise.all(
       max-width: calc(100vw - 2rem);
       max-height: calc(100dvh - 2rem);
       margin: auto;
-      border: 1px solid #1e293b;
+      border: 1px solid rgb(var(--c-border));
       border-radius: 0.75rem;
       overflow: hidden;
     }

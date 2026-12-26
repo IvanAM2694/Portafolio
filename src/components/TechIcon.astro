@@ -29,11 +29,11 @@ function withIconClass(svg: string): string {
     role="img"
     viewBox="0 0 24 24"
     xmlns="http://www.w3.org/2000/svg"
-    class="w-10 h-10 mx-auto"
+    class:list={["w-10 h-10 mx-auto", icon.themed && "text-ivam-text"]}
     aria-label={icon.title}
   >
     <title>{icon.title}</title>
-    <path d={icon.path} fill={`#${icon.hex}`} />
+    <path d={icon.path} fill={icon.themed ? "currentColor" : `#${icon.hex}`} />
   </svg>
 ) : (
   <span

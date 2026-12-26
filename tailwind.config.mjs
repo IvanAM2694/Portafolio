@@ -8,14 +8,20 @@ export default {
         sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // Semantic roles resolved per theme from CSS variables (src/styles/base.css).
         ivam: {
-          bg: '#0b0f14',
-          surface: '#141a22',
-          border: '#1e293b',
-          text: '#e2e8f0',
-          muted: '#94a3b8',
-          accent: '#06b6d4',
-          'accent-2': '#3b82f6',
+          bg: 'rgb(var(--c-bg) / <alpha-value>)',
+          surface: 'rgb(var(--c-surface) / <alpha-value>)',
+          border: 'rgb(var(--c-border) / <alpha-value>)',
+          heading: 'rgb(var(--c-heading) / <alpha-value>)',
+          text: 'rgb(var(--c-text) / <alpha-value>)',
+          muted: 'rgb(var(--c-muted) / <alpha-value>)',
+          accent: 'rgb(var(--c-accent) / <alpha-value>)',
+          'accent-hover': 'rgb(var(--c-accent-hover) / <alpha-value>)',
+          'accent-2': 'rgb(var(--c-accent-2) / <alpha-value>)',
+          action: 'rgb(var(--c-action) / <alpha-value>)',
+          'action-hover': 'rgb(var(--c-action-hover) / <alpha-value>)',
+          glow: 'rgb(var(--c-glow) / <alpha-value>)',
         },
       },
       animation: {

@@ -6,7 +6,7 @@ import { navSections } from "../data/navSections";
 <nav class="fixed top-0 left-0 right-0 z-50 bg-ivam-bg/80 backdrop-blur-md border-b border-ivam-border" aria-label="Principal">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16">
-      <a href="#home" data-nav-link="#home" class="nav-link text-lg sm:text-xl font-bold font-heading text-white hover:text-ivam-accent transition-colors">
+      <a href="#home" data-nav-link="#home" class="nav-link text-lg sm:text-xl font-bold font-heading text-ivam-heading hover:text-ivam-accent transition-colors">
         {userData.brandName}
       </a>
       <div class="hidden md:flex space-x-6 lg:space-x-8">
@@ -14,7 +14,7 @@ import { navSections } from "../data/navSections";
           <a
             href={`#${id}`}
             data-nav-link={`#${id}`}
-            class="nav-link text-ivam-muted hover:text-white transition-colors py-2 relative"
+            class="nav-link text-ivam-muted hover:text-ivam-heading transition-colors py-2 relative"
           >
             {label}
           </a>
@@ -24,7 +24,7 @@ import { navSections } from "../data/navSections";
         <button
           id="mobile-menu-button"
           type="button"
-          class="inline-flex items-center justify-center min-h-[48px] min-w-[48px] text-ivam-muted hover:text-white"
+          class="inline-flex items-center justify-center min-h-[48px] min-w-[48px] text-ivam-muted hover:text-ivam-heading"
           aria-label="Abrir menú de navegación"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -42,7 +42,7 @@ import { navSections } from "../data/navSections";
         <a
           href={`#${id}`}
           data-nav-link={`#${id}`}
-          class="nav-mobile-link nav-link block py-3 px-2 text-ivam-muted hover:text-white transition-colors"
+          class="nav-mobile-link nav-link block py-3 px-2 text-ivam-muted hover:text-ivam-heading transition-colors"
         >
           {label}
         </a>
