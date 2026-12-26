@@ -1,5 +1,10 @@
 ---
-import { userData } from "../data/userData";
+import { getUserData } from "../data/userData";
+import { getLocale, useTranslations } from "../i18n/ui";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const userData = getUserData(locale);
 import SocialLinks from "./SocialLinks.astro";
 ---
 
@@ -9,7 +14,7 @@ import SocialLinks from "./SocialLinks.astro";
       <div class="text-center md:text-left">
         <p class="text-ivam-heading text-sm font-semibold">{userData.brandName}</p>
         <p class="text-ivam-muted text-sm">
-          © {new Date().getFullYear()} {userData.name}. Todos los derechos reservados.
+          © {new Date().getFullYear()} {userData.name}. {t.footer.rights}
         </p>
       </div>
       <SocialLinks />

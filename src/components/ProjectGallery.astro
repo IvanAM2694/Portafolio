@@ -1,7 +1,12 @@
 ---
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { userData } from "../data/userData";
+import { getUserData } from "../data/userData";
+import { getLocale, useTranslations } from "../i18n/ui";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const userData = getUserData(locale);
 
 const imageModules = import.meta.glob<ImageMetadata>(
   "../assets/projects/*.{webp,png,jpg,jpeg}",
@@ -41,16 +46,17 @@ const galleries = await Promise.all(
   id="project-gallery"
   class="gallery-dialog"
   data-theme="dark"
+  data-dot-label={t.gallery.dotLabel}
   aria-labelledby="project-gallery-title"
 >
   <div class="flex h-full min-h-0 flex-col bg-ivam-bg text-ivam-text">
     <header class="flex items-center justify-between gap-4 border-b border-ivam-border px-4 py-2 sm:px-8">
-      <p class="text-xs uppercase tracking-[0.22em] text-ivam-accent">Galería</p>
+      <p class="text-xs uppercase tracking-[0.22em] text-ivam-accent">{t.gallery.label}</p>
       <button
         type="button"
         data-gallery-close
         class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg text-ivam-muted transition-colors hover:bg-ivam-surface hover:text-ivam-heading"
-        aria-label="Cerrar galería"
+        aria-label={t.gallery.close}
       >
         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -67,7 +73,7 @@ const galleries = await Promise.all(
           type="button"
           data-gallery-prev
           class="absolute left-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-ivam-heading transition-colors hover:border-ivam-accent hover:text-ivam-accent"
-          aria-label="Imagen anterior"
+          aria-label={t.gallery.previous}
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -85,7 +91,7 @@ const galleries = await Promise.all(
           type="button"
           data-gallery-next
           class="absolute right-3 top-1/2 z-10 inline-flex min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivam-border bg-ivam-surface/90 text-ivam-heading transition-colors hover:border-ivam-accent hover:text-ivam-accent"
-          aria-label="Imagen siguiente"
+          aria-label={t.gallery.next}
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -97,7 +103,7 @@ const galleries = await Promise.all(
         <h2 id="project-gallery-title" class="font-heading text-2xl font-semibold text-ivam-heading sm:text-3xl"></h2>
         <p id="project-gallery-caption" class="leading-relaxed text-ivam-muted"></p>
         <p id="project-gallery-count" class="text-sm font-medium tracking-wide text-ivam-accent" aria-live="polite"></p>
-        <div id="project-gallery-dots" class="flex flex-wrap gap-2" aria-label="Imágenes del proyecto"></div>
+        <div id="project-gallery-dots" class="flex flex-wrap gap-2" aria-label={t.gallery.images}></div>
         <a
           id="project-gallery-link"
           class="mt-auto hidden min-h-12 items-center gap-2 text-ivam-accent transition-colors hover:text-ivam-accent-hover"
@@ -107,7 +113,7 @@ const galleries = await Promise.all(
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
-          Ver Proyecto
+          {t.projects.viewProject}
         </a>
       </aside>
     </div>
@@ -134,6 +140,7 @@ const galleries = await Promise.all(
 
   if (dialog && dataNode && image && title && caption && count && dots && projectLink && stage && prevButton && nextButton) {
     const galleries = JSON.parse(dataNode.textContent || "[]") as GalleryProject[];
+    const dotLabel = dialog.dataset.dotLabel ?? "{index} / {total}: {alt}";
     let projectIndex = 0;
     let slideIndex = 0;
     let pointerStartX = 0;
@@ -178,7 +185,13 @@ const galleries = await Promise.all(
         dot.className = active
           ? "h-2.5 w-6 rounded-full bg-ivam-accent"
           : "h-2.5 w-2.5 rounded-full bg-ivam-border hover:bg-ivam-muted";
-        dot.setAttribute("aria-label", `Imagen ${index + 1} de ${total}: ${item.alt}`);
+        dot.setAttribute(
+          "aria-label",
+          dotLabel
+            .replace("{index}", String(index + 1))
+            .replace("{total}", String(total))
+            .replace("{alt}", item.alt),
+        );
         if (active) dot.setAttribute("aria-current", "true");
         dot.addEventListener("click", () => show(index));
         dots.append(dot);

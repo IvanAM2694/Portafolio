@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Genera og-social.jpg (1200×630) para Open Graph / Twitter Cards.
+ * Genera las imágenes OG (1200×630) por idioma para Open Graph / Twitter Cards:
+ * og-social.jpg (ES) y og-social-en.jpg (EN).
  * Ejecutar antes del build: npm run og:generate
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -11,13 +12,17 @@ import sharp from "sharp";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const avatarPath = join(root, "src/assets/ivan-aguilar.webp");
-const outPath = join(root, "src/assets/og-social.jpg");
+/** Una imagen por idioma; el cargo coincide con userData.role. */
+const variants = [
+  { outPath: join(root, "src/assets/og-social.jpg"), role: "Líder Técnico · Full Stack Developer" },
+  { outPath: join(root, "src/assets/og-social-en.jpg"), role: "Technical Lead · Full Stack Developer" },
+];
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const AVATAR_SIZE = 280;
 
-const backgroundSvg = `
+const backgroundSvg = (role) => `
 <svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -34,7 +39,7 @@ const backgroundSvg = `
   <circle cx="980" cy="120" r="180" fill="#06b6d4" opacity="0.06"/>
   <circle cx="1050" cy="520" r="120" fill="#3b82f6" opacity="0.08"/>
   <text x="400" y="240" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="700">Iván Aguilar</text>
-  <text x="400" y="310" fill="#06b6d4" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">Líder Técnico · Full Stack Developer</text>
+  <text x="400" y="310" fill="#06b6d4" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">${role}</text>
   <text x="400" y="370" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="26">.NET · React · GCP · AWS · Azure DevOps</text>
   <text x="400" y="430" fill="#64748b" font-family="Segoe UI, system-ui, sans-serif" font-size="22">ivam.dev</text>
 </svg>`;
@@ -81,13 +86,15 @@ async function main() {
     .png()
     .toBuffer();
 
-  const output = await sharp(Buffer.from(backgroundSvg))
-    .composite([{ input: ring, left: 64, top: Math.round((HEIGHT - AVATAR_SIZE - 16) / 2) }])
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toBuffer();
+  for (const { outPath, role } of variants) {
+    const output = await sharp(Buffer.from(backgroundSvg(role)))
+      .composite([{ input: ring, left: 64, top: Math.round((HEIGHT - AVATAR_SIZE - 16) / 2) }])
+      .jpeg({ quality: 88, mozjpeg: true })
+      .toBuffer();
 
-  writeFileSync(outPath, output);
-  console.log(`OG image: ${outPath} (${output.length} bytes)`);
+    writeFileSync(outPath, output);
+    console.log(`OG image: ${outPath} (${output.length} bytes)`);
+  }
 }
 
 main().catch((err) => {

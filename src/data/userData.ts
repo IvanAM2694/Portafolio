@@ -1,62 +1,96 @@
-export interface Experience {
-  company: string;
-  position: string;
+import type { Localized, Locale } from "../i18n/ui";
+
+/**
+ * Contenido profesional del sitio. Fuente: CV v3 (ES) y CV en inglés; todo cambio
+ * se hace primero en los CV (.sdd/specs/content-seo.md).
+ *
+ * Los textos que cambian por idioma son `Localized<T>` ({ es, en }): ambas versiones
+ * viven juntas para poder compararlas con los dos CV, y TypeScript exige las dos.
+ * Los componentes no leen este objeto directamente: usan getUserData(locale).
+ */
+
+/** Marca de fecha de fin para el empleo actual. */
+export const PRESENT = "present";
+
+interface ExperienceSource {
+  company: Localized<string> | string;
+  position: Localized<string> | string;
   startDate: string; // Formato: "YYYY-MM" o "YYYY"
-  endDate: string | "Presente"; // "Presente" para trabajos actuales
-  description: string;
+  endDate: string | typeof PRESENT;
+  description: Localized<string>;
   /** Logros concretos (idealmente cuantificados). Máximo 4 para no alargar la línea de tiempo. */
-  highlights?: string[];
+  highlights?: Localized<string[]>;
   technologies?: string[];
-  location?: string;
+  location?: Localized<string>;
 }
 
-export interface ProjectGalleryImage {
+interface ProjectGalleryImageSource {
   /** Archivo en src/assets/projects */
   file: string;
-  alt: string;
+  alt: Localized<string>;
 }
 
-export interface Project {
+interface ProjectSource {
   name: string;
-  description: string;
+  description: Localized<string>;
   link?: string;
   github?: string;
   technologies: string[];
   language?: string;
-  gallery?: ProjectGalleryImage[];
+  gallery?: ProjectGalleryImageSource[];
 }
 
-export interface UserData {
+interface UserDataSource {
   brandName: string;
   name: string;
-  role: string;
-  heroSummary: string;
-  heroEyebrow: string;
+  role: Localized<string>;
+  heroSummary: Localized<string>;
+  heroEyebrow: Localized<string>;
   yearsExperience: number;
-  heroHighlights: string[];
-  location: string;
+  heroHighlights: Localized<string[]>;
+  location: Localized<string>;
   /** Correo de contacto público (el mismo que figura en el CV). */
   email: string;
   linkedIn: string;
   github: string;
-  /** Ruta pública al CV. Colocar el archivo en public/cv-ivan-aguilar.pdf */
-  cvPath: string;
+  /** Ruta pública al CV de cada idioma, dentro de public/. */
+  cvPath: Localized<string>;
   technologies: string[];
-  experience: Experience[];
-  projects: Project[];
+  experience: ExperienceSource[];
+  projects: ProjectSource[];
 }
 
-export const userData: UserData = {
+const LOCATION_TRUJILLO: Localized<string> = { es: "Trujillo, Perú", en: "Trujillo, Peru" };
+const LOCATION_REMOTE: Localized<string> = { es: "Remoto", en: "Remote" };
+
+const source: UserDataSource = {
   brandName: "IvamDEV",
   name: "Iván Aguilar",
-  role: "Líder Técnico · Full Stack Developer",
-  cvPath: "/cv-ivan-aguilar.pdf",
-  heroSummary:
-    "Ingeniero Informático con más de 9 años como desarrollador full stack, con tecnologías como .NET, Laravel, React y Angular, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
-  heroEyebrow: "Bienvenido a mi portafolio",
+  role: {
+    es: "Líder Técnico · Full Stack Developer",
+    en: "Technical Lead · Full Stack Developer",
+  },
+  cvPath: {
+    es: "/cv-ivan-aguilar.pdf",
+    en: "/cv-ivan-aguilar-en.pdf",
+  },
+  heroSummary: {
+    es: "Ingeniero Informático con más de 9 años como desarrollador full stack, con tecnologías como .NET, Laravel, React y Angular, y más de 4 liderando producto y equipos. Lideré técnicamente BUPLAT hasta sus versiones SaaS y PaaS, construyo APIs, microservicios y serverless en GCP y AWS con CI/CD en Azure DevOps, y diseño agentes de IA que agilizan la entrega.",
+    en: "Computer Engineer with 9+ years as a full stack developer, working with technologies such as .NET, Laravel, React and Angular, and 4+ years leading products and teams. I led BUPLAT technically through its SaaS and PaaS editions, build APIs, microservices and serverless solutions on GCP and AWS with CI/CD in Azure DevOps, and design AI agents that speed up delivery.",
+  },
+  heroEyebrow: {
+    es: "Bienvenido a mi portafolio",
+    en: "Welcome to my portfolio",
+  },
   yearsExperience: 9,
-  heroHighlights: [".NET", "Laravel", "React", "Angular", "GCP · AWS", "Azure DevOps", "IA"],
-  location: "Trujillo - Perú",
+  heroHighlights: {
+    es: [".NET", "Laravel", "React", "Angular", "GCP · AWS", "Azure DevOps", "IA"],
+    en: [".NET", "Laravel", "React", "Angular", "GCP · AWS", "Azure DevOps", "AI"],
+  },
+  location: {
+    es: "Trujillo - Perú",
+    en: "Trujillo, Peru",
+  },
   email: "ivan.am2694@gmail.com",
   linkedIn: "https://www.linkedin.com/in/ivan-aguilar-814771107",
   github: "https://github.com/IvanAM2694",
@@ -82,18 +116,28 @@ export const userData: UserData = {
   ],
   experience: [
     {
-      company: "Experis Perú",
+      company: { es: "Experis Perú", en: "Experis Peru" },
       position: "Full Stack Developer",
       startDate: "2024-10",
-      endDate: "Presente",
-      description:
-        "Desarrollo full stack para Real Plaza (retail) con .NET 8 y React: APIs REST, microservicios y soluciones serverless en GCP y AWS, con CI/CD en Azure DevOps. Asumí de forma interina el liderazgo técnico del equipo bajo Scrum y Kanban.",
-      highlights: [
-        "Automatización de la emisión de facturas: reducción del 65% del tiempo de emisión, dentro de un módulo de facturación completo (liquidaciones, facturas, boletas y notas de crédito y débito).",
-        "Liderazgo técnico interino: refinamiento funcional con el Product Owner, refinamiento técnico, estimación de historias y modelamiento de datos en PostgreSQL y SQL Server.",
-        "Arquitectura por capas, CQRS, patrón BFF y Dapper; serverless con Cloud Run functions y Pub/Sub en GCP, y Lambda en C# sobre eventos de S3 y CloudWatch en AWS.",
-        "IA aplicada: agentes y skills reutilizables por el equipo que agilizan la entrega; pipelines YAML con xUnit y pruebas E2E con Cypress (POM y Gherkin).",
-      ],
+      endDate: PRESENT,
+      description: {
+        es: "Desarrollo full stack para Real Plaza (retail) con .NET 8 y React: APIs REST, microservicios y soluciones serverless en GCP y AWS, con CI/CD en Azure DevOps. Asumí de forma interina el liderazgo técnico del equipo bajo Scrum y Kanban.",
+        en: "Full stack development for Real Plaza (retail) with .NET 8 and React: REST APIs, microservices and serverless solutions on GCP and AWS, with CI/CD in Azure DevOps. Served as interim technical lead of the team under Scrum and Kanban.",
+      },
+      highlights: {
+        es: [
+          "Automatización de la emisión de facturas: reducción del 65% del tiempo de emisión, dentro de un módulo de facturación completo (liquidaciones, facturas, boletas y notas de crédito y débito).",
+          "Liderazgo técnico interino: refinamiento funcional con el Product Owner, refinamiento técnico, estimación de historias y modelamiento de datos en PostgreSQL y SQL Server.",
+          "Arquitectura por capas, CQRS, patrón BFF y Dapper; serverless con Cloud Run functions y Pub/Sub en GCP, y funciones Lambda en C# activadas por eventos de S3 para facturación y procesamiento masivo del registro de unidades, con API Gateway, DynamoDB, EC2 y CloudWatch en AWS.",
+          "IA aplicada: agentes y skills reutilizables por el equipo que agilizan la entrega; pipelines YAML con xUnit y pruebas E2E con Cypress (POM y Gherkin).",
+        ],
+        en: [
+          "Automated invoice issuance, reducing issuance time by 65%, within an end-to-end billing module (settlements, invoices, sales receipts, and credit and debit notes).",
+          "Interim technical leadership: functional refinement with the Product Owner, technical refinement, user story estimation, and data modeling in PostgreSQL and SQL Server.",
+          "Layered architecture, CQRS, the BFF pattern and Dapper; serverless with Cloud Run functions and Pub/Sub on GCP, and event-driven C# Lambda functions triggered by S3 events for billing and bulk processing of the retail unit registry, using API Gateway, DynamoDB, EC2 and CloudWatch on AWS.",
+          "Applied AI: reusable agents and skills adopted by the team to speed up delivery; YAML pipelines with xUnit and E2E testing with Cypress (POM and Gherkin).",
+        ],
+      },
       technologies: [
         "C#",
         ".NET 8",
@@ -107,21 +151,31 @@ export const userData: UserData = {
         "xUnit",
         "Cypress",
       ],
-      location: "Remoto",
+      location: LOCATION_REMOTE,
     },
     {
       company: "Wedox",
       position: "Product Technical Lead / Development Integration Lead",
       startDate: "2021-05",
       endDate: "2024-09",
-      description:
-        "Liderazgo técnico de BUPLAT, la plataforma BPMS producto de Wedox, y de su equipo bajo Scrum y Kanban: arquitectura, estimación, backlog y asignación de tareas según las fortalezas de cada integrante.",
-      highlights: [
-        "Liberación de las versiones SaaS (más de 200 nuevos clientes en su primer trimestre) y PaaS (clientes corporativos como Asofarma).",
-        "APIs RESTful y microservicios con .NET 8 y .NET Framework que mejoraron la capacidad de respuesta y la disponibilidad.",
-        "Pipelines CI/CD en YAML con Azure DevOps, releases y despliegues en Kubernetes; funciones AWS Lambda en C# e instancias EC2.",
-        "Negociación del alcance ante cambios de requerimientos y resolución de desacuerdos técnicos priorizando el negocio.",
-      ],
+      description: {
+        es: "Liderazgo técnico de BUPLAT, la plataforma BPMS producto de Wedox, y de su equipo bajo Scrum y Kanban: arquitectura, estimación, backlog y asignación de tareas según las fortalezas de cada integrante.",
+        en: "Technical lead of BUPLAT, Wedox's BPMS platform, and of its team under Scrum and Kanban: architecture, estimation, backlog and task assignment based on each team member's strengths.",
+      },
+      highlights: {
+        es: [
+          "Liberación de las versiones SaaS (más de 200 nuevos clientes en su primer trimestre) y PaaS (clientes corporativos como Asofarma).",
+          "APIs RESTful y microservicios con .NET 8 y .NET Framework que mejoraron la capacidad de respuesta y la disponibilidad.",
+          "Pipelines CI/CD en YAML con Azure DevOps, releases y despliegues en Kubernetes; funciones AWS Lambda en C# e instancias EC2.",
+          "Negociación del alcance ante cambios de requerimientos y resolución de desacuerdos técnicos priorizando el negocio.",
+        ],
+        en: [
+          "Released the SaaS edition (200+ new clients in its first quarter) and the PaaS edition (enterprise clients such as Asofarma).",
+          "RESTful APIs and microservices with .NET 8 and .NET Framework that improved responsiveness and availability.",
+          "YAML CI/CD pipelines in Azure DevOps, releases and Kubernetes deployments; C# AWS Lambda functions and EC2 instances.",
+          "Negotiated scope when requirements changed and resolved technical disagreements by prioritizing business needs.",
+        ],
+      },
       technologies: [
         "C#",
         ".NET 8",
@@ -135,162 +189,326 @@ export const userData: UserData = {
         "Azure DevOps",
         "Jira",
       ],
-      location: "Remoto",
+      location: LOCATION_REMOTE,
     },
     {
       company: "WES",
       position: "BPM Developer",
       startDate: "2021-03",
       endDate: "2021-05",
-      description:
-        "Procesos BPM en Bizagi para SC Johnson y empaquetados en C#, liberados para la sucursal de China. Jornada parcial.",
+      description: {
+        es: "Procesos BPM en Bizagi para SC Johnson y empaquetados en C#, liberados para la sucursal de China. Jornada parcial.",
+        en: "BPM processes in Bizagi for SC Johnson and components packaged in C#, released for the China branch. Part-time.",
+      },
       technologies: ["Bizagi", "BPMN", "C#", ".NET"],
-      location: "Trujillo, Perú",
+      location: LOCATION_TRUJILLO,
     },
     {
       company: "iDO Consulting",
-      position: "Analista de Soporte y Desarrollo",
+      position: { es: "Analista de Soporte y Desarrollo", en: "Support and Development Analyst" },
       startDate: "2020-01",
       endDate: "2021-03",
-      description:
-        "Liberación del primer prototipo de BUPLAT, producto que luego lideré técnicamente en Wedox, y soporte SAP para clientes en México.",
-      highlights: [
-        "Prototipo de BUPLAT con C#, .NET Framework, OpenUI5 y SQL Server.",
-        "Soporte SAP PI/PO, ECC y CRM; Datos Maestros con Farmacias San Pablo.",
-      ],
+      description: {
+        es: "Liberación del primer prototipo de BUPLAT, producto que luego lideré técnicamente en Wedox, y soporte SAP para clientes en México.",
+        en: "Released the first BUPLAT prototype, the product I later led technically at Wedox, and provided SAP support for clients in Mexico.",
+      },
+      highlights: {
+        es: [
+          "Prototipo de BUPLAT con C#, .NET Framework, OpenUI5 y SQL Server.",
+          "Soporte SAP PI/PO, ECC y CRM; Datos Maestros con Farmacias San Pablo.",
+        ],
+        en: [
+          "BUPLAT prototype with C#, .NET Framework, OpenUI5 and SQL Server.",
+          "SAP PI/PO, ECC and CRM support; master data for Farmacias San Pablo.",
+        ],
+      },
       technologies: ["C#", ".NET Framework", "OpenUI5", "SQL Server", "SAP"],
-      location: "Trujillo, Perú",
+      location: LOCATION_TRUJILLO,
     },
     {
-      company: "Segurindustria Perú",
-      position: "Analista de Sistemas",
+      company: { es: "Segurindustria Perú", en: "Segurindustria Peru" },
+      position: { es: "Analista de Sistemas", en: "Systems Analyst" },
       startDate: "2018-07",
       endDate: "2019-12",
-      description:
-        "Liberación y mantenimiento del Sistema de Gestión Web y de dashboards en Power BI.",
-      highlights: [
-        "Reducción del 80% en los tiempos de solicitud y liquidación de viáticos.",
-        "Reducción del 68% en el proceso de órdenes de compra y aprobación de pedidos.",
-      ],
+      description: {
+        es: "Liberación y mantenimiento del Sistema de Gestión Web y de dashboards en Power BI.",
+        en: "Released and maintained the Web Management System and Power BI dashboards.",
+      },
+      highlights: {
+        es: [
+          "Reducción del 80% en los tiempos de solicitud y liquidación de viáticos.",
+          "Reducción del 68% en el proceso de órdenes de compra y aprobación de pedidos.",
+        ],
+        en: [
+          "Reduced travel expense request and settlement times by 80%.",
+          "Reduced the purchase order and order approval process time by 68%.",
+        ],
+      },
       technologies: ["ASP.NET MVC 5", "C#", "IBM DB2", "SQL Server", "Power BI"],
-      location: "Trujillo, Perú",
+      location: LOCATION_TRUJILLO,
     },
     {
       company: "Pyrus Studio S.A.C.",
-      position: "Desarrollador Web",
+      position: { es: "Desarrollador Web", en: "Web Developer" },
       startDate: "2017-06",
       endDate: "2018-07",
-      description:
-        "ERP de gestión universitaria y modelado de bases de datos para distintos sitios web.",
+      description: {
+        es: "ERP de gestión universitaria y modelado de bases de datos para distintos sitios web.",
+        en: "University management ERP and database design for several websites.",
+      },
       technologies: ["PHP", "Laravel", "MySQL"],
-      location: "Trujillo, Perú",
+      location: LOCATION_TRUJILLO,
     },
   ],
   projects: [
     {
       name: "VetERP",
-      description: "Sistema de gestión para consultorio veterinario.",
+      description: {
+        es: "Sistema de gestión para consultorio veterinario.",
+        en: "Management system for a veterinary clinic.",
+      },
       technologies: ["Laravel 12", "React", "TypeScript", "PostgreSQL", "TailwindCSS", "GitHub Actions"],
       language: "PHP",
       gallery: [
         {
           file: "veterp-inicio.webp",
-          alt: "Panel de control de VetERP, con acciones rápidas y el resumen del día.",
+          alt: {
+            es: "Panel de control de VetERP, con acciones rápidas y el resumen del día.",
+            en: "VetERP dashboard, with quick actions and the day's summary.",
+          },
         },
         {
           file: "veterp-pacientes.webp",
-          alt: "Listado de pacientes de VetERP, con especie, raza y propietario.",
+          alt: {
+            es: "Listado de pacientes de VetERP, con especie, raza y propietario.",
+            en: "VetERP patient list, with species, breed and owner.",
+          },
         },
         {
           file: "veterp-citas.webp",
-          alt: "Agenda de citas de VetERP en vista de calendario.",
+          alt: {
+            es: "Agenda de citas de VetERP en vista de calendario.",
+            en: "VetERP appointment schedule in calendar view.",
+          },
         },
         {
           file: "veterp-historias.webp",
-          alt: "Historias clínicas de VetERP, con código, paciente y fecha de admisión.",
+          alt: {
+            es: "Historias clínicas de VetERP, con código, paciente y fecha de admisión.",
+            en: "VetERP medical records, with code, patient and admission date.",
+          },
         },
         {
           file: "veterp-atenciones.webp",
-          alt: "Cola de atenciones veterinarias de VetERP, filtrada por fecha y estado.",
+          alt: {
+            es: "Cola de atenciones veterinarias de VetERP, filtrada por fecha y estado.",
+            en: "VetERP veterinary care queue, filtered by date and status.",
+          },
         },
         {
           file: "veterp-veterinarios.webp",
-          alt: "Maestro de veterinarios de VetERP, con colegiatura y especialidad.",
+          alt: {
+            es: "Maestro de veterinarios de VetERP, con colegiatura y especialidad.",
+            en: "VetERP veterinarian registry, with license number and specialty.",
+          },
         },
         {
           file: "veterp-spa.webp",
-          alt: "Servicios de spa de VetERP: baño, corte y desmotado.",
+          alt: {
+            es: "Servicios de spa de VetERP: baño, corte y desmotado.",
+            en: "VetERP spa services: bathing, haircut and dematting.",
+          },
         },
         {
           file: "veterp-examenes.webp",
-          alt: "Catálogo de exámenes médicos de VetERP.",
+          alt: {
+            es: "Catálogo de exámenes médicos de VetERP.",
+            en: "VetERP medical test catalog.",
+          },
         },
         {
           file: "veterp-especies.webp",
-          alt: "Especies atendidas en VetERP, con abreviatura y correlativo.",
+          alt: {
+            es: "Especies atendidas en VetERP, con abreviatura y correlativo.",
+            en: "Species treated in VetERP, with abbreviation and sequence number.",
+          },
         },
         {
           file: "veterp-configuracion.webp",
-          alt: "Configuración general del consultorio en VetERP: identidad, colores y logo.",
+          alt: {
+            es: "Configuración general del consultorio en VetERP: identidad, colores y logo.",
+            en: "VetERP general clinic settings: identity, colors and logo.",
+          },
         },
       ],
     },
     {
       name: "Peru Ancestral",
-      description:
-        "Plataforma de turismo ancestral en Perú con reserva de tours y hoteles e integración de pagos IzyPay.",
+      description: {
+        es: "Plataforma de turismo ancestral en Perú con reserva de tours y hoteles e integración de pagos IzyPay.",
+        en: "Ancestral tourism platform in Peru with tour and hotel booking and IzyPay payment integration.",
+      },
       technologies: ["Laravel 11", "React", "TypeScript", "TailwindCSS", "IzyPay"],
       language: "PHP",
     },
     {
       name: "Centro Neurológico Integral",
-      description:
-        "Sitio web del centro médico en Magdalena del Mar: especialidades, procedimientos y equipo.",
+      description: {
+        es: "Sitio web del centro médico en Magdalena del Mar: especialidades, procedimientos y equipo.",
+        en: "Website for a medical center in Magdalena del Mar, Lima: specialties, procedures and medical team.",
+      },
       link: "https://centroneurologicointegral.com/",
       technologies: ["Astro"],
       language: "Astro",
       gallery: [
         {
           file: "cni-inicio.webp",
-          alt: "Inicio del Centro Neurológico Integral, con el mensaje de especialistas en neurología para niños y adultos.",
+          alt: {
+            es: "Inicio del Centro Neurológico Integral, con el mensaje de especialistas en neurología para niños y adultos.",
+            en: "Centro Neurológico Integral home page, presenting its neurology specialists for children and adults.",
+          },
         },
         {
           file: "cni-nosotros.webp",
-          alt: "Sección institucional: experiencia clínica e innovación tecnológica en Magdalena.",
+          alt: {
+            es: "Sección institucional: experiencia clínica e innovación tecnológica en Magdalena.",
+            en: "About section: clinical experience and technological innovation in Magdalena.",
+          },
         },
         {
           file: "cni-especialidades.webp",
-          alt: "Especialidades del centro: neurología, neuropediatría, cardiología, medicina física, psicología y psiquiatría.",
+          alt: {
+            es: "Especialidades del centro: neurología, neuropediatría, cardiología, medicina física, psicología y psiquiatría.",
+            en: "The center's specialties: neurology, pediatric neurology, cardiology, physical medicine, psychology and psychiatry.",
+          },
         },
         {
           file: "cni-procedimientos.webp",
-          alt: "Procedimientos del centro y formulario para reservar una consulta.",
+          alt: {
+            es: "Procedimientos del centro y formulario para reservar una consulta.",
+            en: "The center's procedures and a form to book a consultation.",
+          },
         },
         {
           file: "cni-doctores.webp",
-          alt: "Equipo médico del inicio: neurólogos con opción de reservar cita.",
+          alt: {
+            es: "Equipo médico del inicio: neurólogos con opción de reservar cita.",
+            en: "Medical team on the home page: neurologists with the option to book an appointment.",
+          },
         },
         {
           file: "cni-blog.webp",
-          alt: "Bloque de enfermedades neurológicas: ACV, demencia por Alzheimer y migraña.",
+          alt: {
+            es: "Bloque de enfermedades neurológicas: ACV, demencia por Alzheimer y migraña.",
+            en: "Neurological conditions section: stroke, Alzheimer's dementia and migraine.",
+          },
         },
         {
           file: "cni-neurologia.webp",
-          alt: "Página de neurología: clínica neurológica especializada en Lima.",
+          alt: {
+            es: "Página de neurología: clínica neurológica especializada en Lima.",
+            en: "Neurology page: specialized neurology clinic in Lima.",
+          },
         },
         {
           file: "cni-neurologia-servicios.webp",
-          alt: "Exámenes diagnósticos de neurología: electromiografía, electroencefalograma y potenciales evocados.",
+          alt: {
+            es: "Exámenes diagnósticos de neurología: electromiografía, electroencefalograma y potenciales evocados.",
+            en: "Neurology diagnostic tests: electromyography, electroencephalography and evoked potentials.",
+          },
         },
         {
           file: "cni-neurologia-equipo.webp",
-          alt: "Staff médico de neurología, con colegiatura y botón para reservar cita.",
+          alt: {
+            es: "Staff médico de neurología, con colegiatura y botón para reservar cita.",
+            en: "Neurology medical staff, with license numbers and a button to book an appointment.",
+          },
         },
         {
           file: "cni-neuropediatria.webp",
-          alt: "Página de neuropediatría: diagnóstico y tratamiento en neurología pediátrica.",
+          alt: {
+            es: "Página de neuropediatría: diagnóstico y tratamiento en neurología pediátrica.",
+            en: "Pediatric neurology page: diagnosis and treatment of neurological conditions in children.",
+          },
         },
       ],
     },
   ],
 };
+
+/* Shapes the components consume: the same content, resolved to one locale. */
+
+export interface Experience {
+  company: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+  highlights?: string[];
+  technologies?: string[];
+  location?: string;
+}
+
+export interface ProjectGalleryImage {
+  file: string;
+  alt: string;
+}
+
+export interface Project {
+  name: string;
+  description: string;
+  link?: string;
+  github?: string;
+  technologies: string[];
+  language?: string;
+  gallery?: ProjectGalleryImage[];
+}
+
+export interface UserData {
+  brandName: string;
+  name: string;
+  role: string;
+  heroSummary: string;
+  heroEyebrow: string;
+  yearsExperience: number;
+  heroHighlights: string[];
+  location: string;
+  email: string;
+  linkedIn: string;
+  github: string;
+  cvPath: string;
+  technologies: string[];
+  experience: Experience[];
+  projects: Project[];
+}
+
+function pick<T>(value: Localized<T> | T, locale: Locale): T {
+  return typeof value === "object" && value !== null && !Array.isArray(value) && locale in value
+    ? (value as Localized<T>)[locale]
+    : (value as T);
+}
+
+export function getUserData(locale: Locale): UserData {
+  return {
+    ...source,
+    role: source.role[locale],
+    heroSummary: source.heroSummary[locale],
+    heroEyebrow: source.heroEyebrow[locale],
+    heroHighlights: source.heroHighlights[locale],
+    location: source.location[locale],
+    cvPath: source.cvPath[locale],
+    experience: source.experience.map((exp) => ({
+      ...exp,
+      company: pick(exp.company, locale),
+      position: pick(exp.position, locale),
+      description: exp.description[locale],
+      highlights: exp.highlights?.[locale],
+      location: exp.location?.[locale],
+    })),
+    projects: source.projects.map((project) => ({
+      ...project,
+      description: project.description[locale],
+      gallery: project.gallery?.map((image) => ({ ...image, alt: image.alt[locale] })),
+    })),
+  };
+}

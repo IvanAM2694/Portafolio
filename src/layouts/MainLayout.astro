@@ -2,7 +2,8 @@
 import JsonLd from "../components/JsonLd.astro";
 import "../styles/fonts.css";
 import "../styles/base.css";
-import { userData } from "../data/userData";
+import { getUserData } from "../data/userData";
+import { getLocale, locales, ui, useTranslations, type Locale } from "../i18n/ui";
 import { getAvatarOgImage } from "../utils/avatar";
 import { getOgSocialImage } from "../utils/ogImage";
 import { publicAsset } from "../utils/publicAsset";
@@ -14,12 +15,22 @@ interface Props {
   ogImage?: string;
 }
 
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const userData = getUserData(locale);
+
 const defaultTitle = `${userData.name} — ${userData.role} | ${userData.brandName}`;
-const defaultDescription = `Portafolio de ${userData.name} (${userData.brandName}): ${userData.role} con más de ${userData.yearsExperience} años de experiencia en tecnologías como .NET, Laravel, React y Angular, construyendo APIs, microservicios y serverless sobre GCP y AWS. ${userData.location}.`;
+const defaultDescription = t.meta.description(
+  userData.name,
+  userData.brandName,
+  userData.role,
+  userData.yearsExperience,
+  userData.location,
+);
 
 const siteHref = Astro.site?.href ?? `${PROD_SITE}/`;
 const personImage = await getAvatarOgImage(siteHref);
-const defaultOgImage = await getOgSocialImage(siteHref);
+const defaultOgImage = await getOgSocialImage(siteHref, locale);
 
 const {
   title = defaultTitle,
@@ -27,13 +38,16 @@ const {
   ogImage = defaultOgImage,
 } = Astro.props;
 
-const canonical = prodCanonical("/");
+/** Production URL of each locale's home page; canonical and hreflang always point to prod. */
+const localeHome = (target: Locale) => prodCanonical(target === "es" ? "/" : `/${target}/`);
+const canonical = localeHome(locale);
+const alternateLocales = locales.filter((other) => other !== locale);
 const robots = isProdBuild ? "index, follow" : "noindex, follow";
 const ogUrl = canonical;
 ---
 
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang={t.meta.htmlLang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
@@ -56,6 +70,8 @@ const ogUrl = canonical;
     <meta name="author" content={userData.name} />
     <meta name="theme-color" content="#0b0f14" />
     <link rel="canonical" href={canonical} />
+    {locales.map((target) => <link rel="alternate" hreflang={target} href={localeHome(target)} />)}
+    <link rel="alternate" hreflang="x-default" href={localeHome("es")} />
     <link rel="icon" type="image/svg+xml" href={publicAsset("/favicon.svg")} />
 
     <meta property="og:type" content="website" />
@@ -66,7 +82,8 @@ const ogUrl = canonical;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${userData.name} — ${userData.brandName}`} />
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    {alternateLocales.map((other) => <meta property="og:locale:alternate" content={ui[other].meta.ogLocale} />)}
     <meta property="og:site_name" content={userData.brandName} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -82,7 +99,7 @@ const ogUrl = canonical;
       href="#home"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ivam-action focus:text-white focus:rounded-lg"
     >
-      Saltar al contenido
+      {t.skipToContent}
     </a>
     <slot />
   </body>

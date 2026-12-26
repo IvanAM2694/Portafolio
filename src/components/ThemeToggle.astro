@@ -4,13 +4,18 @@
  * inline script in MainLayout; this component only toggles and persists it.
  * Icons show the theme the button switches TO, matching its aria-label.
  */
+import { getLocale, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
 ---
 
 <button
   type="button"
   data-theme-toggle
   class="inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-lg text-ivam-muted hover:text-ivam-heading transition-colors"
-  aria-label="Cambiar a tema claro"
+  aria-label={t.theme.toLight}
+  data-label-to-light={t.theme.toLight}
+  data-label-to-dark={t.theme.toDark}
 >
   <svg class="theme-icon-sun w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
@@ -44,8 +49,10 @@
   }
 
   function syncControls(theme: Theme) {
-    const label = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
-    toggles.forEach((toggle) => toggle.setAttribute("aria-label", label));
+    toggles.forEach((toggle) => {
+      const label = theme === "dark" ? toggle.dataset.labelToLight : toggle.dataset.labelToDark;
+      if (label) toggle.setAttribute("aria-label", label);
+    });
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
   }
 

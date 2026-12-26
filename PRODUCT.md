@@ -30,7 +30,7 @@ Un perfil que combina cuatro cosas que pocos candidatos reúnen a la vez, y que 
 ## Operating Context
 
 - Llegada principal desde LinkedIn o desde un enlace compartido en un proceso de selección; el móvil es un caso frecuente.
-- Mercado: Perú y remoto internacional. El sitio está hoy solo en español; una versión en inglés es una necesidad prevista para el mercado internacional (sin decidir aún).
+- Mercado: Perú y remoto internacional. El sitio está en español (raíz) y en inglés (`/en/`) para el mercado internacional; los dos CV se mantienen alineados.
 - El CV (`public/cv-ivan-aguilar.pdf`) suele revisarse junto al sitio. El CV v3 es la fuente del contenido profesional: cualquier cambio de perfil, experiencia o stack se hace primero en el CV (`.sdd/specs/content-seo.md`).
 
 ## Capabilities and Constraints
@@ -40,7 +40,7 @@ Un perfil que combina cuatro cosas que pocos candidatos reúnen a la vez, y que 
 - Sitio estático con Astro y Tailwind: sin backend, formularios ni sesión. Contenido en `src/data/userData.ts`.
 - Entornos: UAT en GitHub Pages (`develop`, base `/Portafolio`) y producción en VPS (`main`, https://ivam.dev).
 - Experiencia: máximo 4 logros por entrada, solo el primero visible ("Ver N logros más").
-- Sin decidir: versión en inglés; demos o repositorios públicos de VetERP y Peru Ancestral.
+- Sin decidir: demos o repositorios públicos de VetERP y Peru Ancestral.
 
 ## Brand Commitments
 

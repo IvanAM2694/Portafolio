@@ -65,7 +65,10 @@
     @apply border-ivam-border;
   }
 
-  html {
+  /* Smooth scrolling starts after load (Navbar.astro sets the attribute). Always on, it also
+     applied to page load, where Chromium turns a URL like /en/#projects into a smooth scroll
+     that the still-loading page interrupts, leaving the visitor at the top. */
+  html[data-smooth-scroll] {
     scroll-behavior: smooth;
   }
 
@@ -78,7 +81,7 @@
   }
 
   /* Theme switch fades colors only, and only once the page has painted
-     (theme.ts adds .theme-transition on toggle), so the first load never animates. */
+     (ThemeToggle.astro adds .theme-transition on toggle), so the first load never animates. */
   html.theme-transition,
   html.theme-transition *,
   html.theme-transition *::before,
@@ -96,7 +99,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-smooth-scroll] {
       scroll-behavior: auto;
     }
 
