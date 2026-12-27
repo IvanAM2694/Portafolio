@@ -5,12 +5,26 @@
 ## Fuente de contenido
 
 El **CV v3** (`D:\IvanAguilar\CV\CV_IVAN_AGUILAR_2026_v3.docx`) es la fuente del contenido
-profesional del sitio (aprobado 2026-12-11, plan `.sdd/plans/cv-v3-portfolio-update.md`).
-Todo cambio de perfil, experiencia o stack se hace primero en el CV y luego aquí.
+profesional del sitio en español (aprobado 2026-12-11, plan `.sdd/plans/cv-v3-portfolio-update.md`), y
+el **CV en inglés** (`D:\IvanAguilar\CV\CV_EN_Ivan_Aguilar.docx`) la del sitio en inglés (plan `.sdd/plans/i18n-en.md`).
+Todo cambio de perfil, experiencia o stack se hace primero en los dos CV y luego aquí.
+
+Los dos CV deben decir lo mismo. Alineados el 2026-12-26: 4+ años de liderazgo técnico, y el logro de
+AWS en Experis según la versión en inglés (Lambda en C# activadas por eventos de S3 para facturación y
+procesamiento masivo del registro de unidades, con API Gateway, DynamoDB, EC2 y CloudWatch).
+
+## Idiomas (i18n)
+
+- Español en la raíz (`/`, idioma por defecto, URLs existentes intactas); inglés en `/en/`. Enrutado i18n nativo de Astro (`astro.config.mjs`).
+- Las dos páginas renderizan el mismo `src/components/HomePage.astro`; cada componente lee `Astro.currentLocale`.
+- Textos de interfaz: `src/i18n/ui.ts` (el tipo obliga a que `en` tenga las mismas claves que `es`).
+- Contenido profesional: campos `Localized<T>` (`{ es, en }`) en `src/data/userData.ts`, resueltos con `getUserData(locale)`.
+- Selector de idioma en la barra ("EN"/"ES"); conserva la sección visible (`#experience`, etc.).
+- Las fechas usan abreviaturas propias por idioma (`ui.ts`), no `Intl`, para que el español no cambie.
 
 ## Perfil
 
-- **Cargo (`role`):** `Líder Técnico · Full Stack Developer` (título, hero, meta description, JSON-LD, imagen OG). El stack (.NET, React) va en el resumen y la descripción, no en el cargo.
+- **Cargo (`role`):** `Líder Técnico · Full Stack Developer` / `Technical Lead · Full Stack Developer` (título, hero, meta description, JSON-LD, imagen OG). El stack (.NET, React) va en el resumen y la descripción, no en el cargo.
 - **Años:** `yearsExperience: 9` (desde jun. 2017); la meta description lo lee de `userData`
 - **LinkedIn:** `https://www.linkedin.com/in/ivan-aguilar-814771107` (el del CV)
 - Campo `bio` eliminado (no se renderizaba)
@@ -70,14 +84,29 @@ UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
 
 ## CV descargable
 
-- **Ubicación:** `public/cv-ivan-aguilar.pdf`
-- **URL pública prod:** https://ivam.dev/cv-ivan-aguilar.pdf
-- **URL UAT:** https://ivanam2694.github.io/Portafolio/cv-ivan-aguilar.pdf
-- Referencia en datos: `userData.cvPath`
+| Idioma | Archivo | Prod |
+|---|---|---|
+| Español | `public/cv-ivan-aguilar.pdf` | https://ivam.dev/cv-ivan-aguilar.pdf |
+| Inglés | `public/cv-ivan-aguilar-en.pdf` | https://ivam.dev/cv-ivan-aguilar-en.pdf |
+
+- UAT: mismas rutas bajo https://ivanam2694.github.io/Portafolio/
+- Referencia en datos: `userData.cvPath` (`Localized`); cada idioma descarga su CV.
+- Los PDF se exportan desde los Word con Word (Guardar como PDF) para que coincidan con el `.docx`.
 
 ## Meta title (prod, target)
 
-`Iván Aguilar — Líder Técnico · Full Stack Developer | IvamDEV` (derivado de `userData.role`)
+- ES: `Iván Aguilar — Líder Técnico · Full Stack Developer | IvamDEV`
+- EN: `Iván Aguilar — Technical Lead · Full Stack Developer | IvamDEV`
+
+Derivados de `userData.role`. La meta description sale de `ui.ts` (`meta.description`).
+
+## SEO multilingüe
+
+- `<html lang>`, `og:locale` (`es_PE` / `en_US`) y `og:locale:alternate` por idioma.
+- Canonical propio por idioma (`https://ivam.dev/` y `https://ivam.dev/en/`), siempre a prod.
+- `hreflang` `es`, `en` y `x-default` (→ español) en las dos páginas y en el sitemap.
+- JSON-LD con `inLanguage`; cargo y nombre alternativo del sitio traducidos.
+- Imagen OG por idioma: `og-social.jpg` y `og-social-en.jpg` (`scripts/generate-og.mjs`).
 
 ## Fase 1 — completada
 
@@ -116,4 +145,4 @@ UAT sigue desplegándose en GitHub Pages; no compite con prod en buscadores.
 
 ## Sitemap
 
-Generado en `src/pages/sitemap.xml.ts` (una URL). `robots.txt` apunta a `/sitemap.xml`.
+Generado en `src/pages/sitemap.xml.ts`: una URL por idioma, cada una con sus alternativas `xhtml:link` hreflang. `robots.txt` apunta a `/sitemap.xml`.

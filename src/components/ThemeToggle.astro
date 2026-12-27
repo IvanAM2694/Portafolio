@@ -1,0 +1,93 @@
+---
+/**
+ * Light/dark switch. The initial theme is resolved before first paint by the
+ * inline script in MainLayout; this component only toggles and persists it.
+ * Icons show the theme the button switches TO, matching its aria-label.
+ */
+import { getLocale, useTranslations } from "../i18n/ui";
+
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-lg text-ivam-muted hover:text-ivam-heading transition-colors"
+  aria-label={t.theme.toLight}
+  data-label-to-light={t.theme.toLight}
+  data-label-to-dark={t.theme.toDark}
+>
+  <svg class="theme-icon-sun w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+  <svg class="theme-icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+</button>
+
+<script>
+  type Theme = "light" | "dark";
+
+  const STORAGE_KEY = "theme";
+  const THEME_COLOR: Record<Theme, string> = { dark: "#0b0f14", light: "#f5f7fa" };
+  const root = document.documentElement;
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+  const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+
+  function currentTheme(): Theme {
+    return root.dataset.theme === "light" ? "light" : "dark";
+  }
+
+  function storedTheme(): Theme | null {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncControls(theme: Theme) {
+    toggles.forEach((toggle) => {
+      const label = theme === "dark" ? toggle.dataset.labelToLight : toggle.dataset.labelToDark;
+      if (label) toggle.setAttribute("aria-label", label);
+    });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
+  }
+
+  function applyTheme(theme: Theme, animate: boolean) {
+    if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("theme-transition");
+      window.setTimeout(() => root.classList.remove("theme-transition"), 250);
+    }
+    root.dataset.theme = theme;
+    syncControls(theme);
+  }
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const next: Theme = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Storage unavailable (private mode): the choice lasts for this page view.
+      }
+    });
+  });
+
+  // Follow live OS theme changes only while the visitor has not chosen one.
+  systemLight.addEventListener("change", (event) => {
+    if (storedTheme() === null) applyTheme(event.matches ? "light" : "dark", true);
+  });
+
+  syncControls(currentTheme());
+</script>
+
+<style is:global>
+  [data-theme="light"] .theme-icon-sun,
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+</style>

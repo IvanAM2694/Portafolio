@@ -8,6 +8,8 @@ export interface TechIconData {
   title: string;
   path: string;
   hex: string;
+  /** Pintar con el color de texto del tema en lugar de `hex` (marcas negras). */
+  themed?: boolean;
 }
 
 export const CUSTOM_TECH_ICONS: Record<string, TechIconData> = {

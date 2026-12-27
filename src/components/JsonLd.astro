@@ -1,5 +1,6 @@
 ---
-import { userData } from "../data/userData";
+import { getUserData } from "../data/userData";
+import { getLocale, useTranslations } from "../i18n/ui";
 import { PROD_SITE } from "../utils/siteEnv";
 
 interface Props {
@@ -7,6 +8,10 @@ interface Props {
 }
 
 const { personImage } = Astro.props;
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const userData = getUserData(locale);
 
 const siteUrl = Astro.site?.href ?? `${PROD_SITE}/`;
 
@@ -32,7 +37,8 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: userData.brandName,
-  alternateName: `${userData.name} — Portafolio`,
+  alternateName: t.meta.websiteAlternateName(userData.name),
+  inLanguage: t.meta.htmlLang,
   url: siteUrl,
   author: {
     "@type": "Person",

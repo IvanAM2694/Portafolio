@@ -3,30 +3,92 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --color-bg: #0b0f14;
-    --color-surface: #141a22;
-    --color-border: #1e293b;
-    --color-text: #e2e8f0;
-    --color-muted: #94a3b8;
-    --color-accent: #06b6d4;
-    --color-accent-2: #3b82f6;
+  /*
+   * Theme tokens. Values are RGB channels so Tailwind opacity modifiers
+   * (bg-ivam-bg/80) keep working: tailwind.config.mjs maps each ivam.* color
+   * to rgb(var(--c-*) / <alpha-value>). A theme only remaps these roles;
+   * components never reference raw colors.
+   * The light theme is composed on its own, not inverted: the brand cyan is
+   * darkened (cyan-700) so it passes WCAG AA as text on white.
+   */
+  :root,
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --c-bg: 11 15 20;
+    --c-surface: 20 26 34;
+    --c-border: 30 41 59;
+    --c-heading: 255 255 255;
+    --c-text: 226 232 240;
+    --c-muted: 148 163 184;
+    --c-accent: 6 182 212;
+    --c-accent-hover: 103 232 249;
+    --c-accent-2: 59 130 246;
+    --c-action: 14 116 144;
+    --c-action-hover: 8 145 178;
+    --c-glow: 6 182 212;
+    --tag-bg: rgb(6 182 212 / 0.2);
+    --tag-text: rgb(103 232 249);
+    --tag-border: rgb(6 182 212 / 0.3);
+    --gradient-from: #22d3ee;
+    --gradient-to: #3b82f6;
+    --grid-line: rgb(148 163 184 / 0.04);
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --c-bg: 245 247 250;
+    --c-surface: 255 255 255;
+    --c-border: 213 221 231;
+    --c-heading: 11 18 32;
+    --c-text: 30 41 59;
+    --c-muted: 79 93 112;
+    --c-accent: 14 116 144;
+    --c-accent-hover: 21 94 117;
+    --c-accent-2: 29 78 216;
+    --c-action: 14 116 144;
+    --c-action-hover: 21 94 117;
+    --c-glow: 15 23 42;
+    --tag-bg: rgb(236 254 255);
+    --tag-text: rgb(21 94 117);
+    --tag-border: rgb(165 243 252);
+    --gradient-from: #0e7490;
+    --gradient-to: #1d4ed8;
+    --grid-line: rgb(15 23 42 / 0.05);
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-accent) / 0.3);
+    color: rgb(var(--c-heading));
   }
 
   * {
     @apply border-ivam-border;
   }
 
-  html {
+  /* Smooth scrolling starts after load (Navbar.astro sets the attribute). Always on, it also
+     applied to page load, where Chromium turns a URL like /en/#projects into a smooth scroll
+     that the still-loading page interrupts, leaving the visitor at the top. */
+  html[data-smooth-scroll] {
     scroll-behavior: smooth;
   }
 
   body {
     @apply bg-ivam-bg text-ivam-text antialiased overflow-x-hidden font-sans;
     background-image:
-      linear-gradient(rgb(148 163 184 / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(148 163 184 / 0.04) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 56px 56px;
+  }
+
+  /* Theme switch fades colors only, and only once the page has painted
+     (ThemeToggle.astro adds .theme-transition on toggle), so the first load never animates. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   h1,
@@ -37,7 +99,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-smooth-scroll] {
       scroll-behavior: auto;
     }
 
@@ -53,27 +115,31 @@
 
 @layer components {
   .text-gradient-heading {
-    @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, var(--gradient-from), var(--gradient-to));
   }
 
   .btn-primary {
-    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-cyan-700 hover:bg-cyan-600 text-white rounded-lg transition-all transform hover:scale-105 shadow-lg hover:shadow-cyan-500/30;
+    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-ivam-action hover:bg-ivam-action-hover text-white rounded-lg transition-all transform hover:scale-105 shadow-lg hover:shadow-ivam-glow/30;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-ivam-surface hover:bg-ivam-border text-white rounded-lg transition-all transform hover:scale-105 border border-ivam-border;
+    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-ivam-surface hover:bg-ivam-border text-ivam-heading rounded-lg transition-all transform hover:scale-105 border border-ivam-border;
   }
 
   .btn-outline {
-    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-transparent hover:bg-ivam-surface text-white rounded-lg transition-all transform hover:scale-105 border border-ivam-border;
+    @apply px-6 py-3 min-h-[48px] inline-flex items-center justify-center bg-transparent hover:bg-ivam-surface text-ivam-heading rounded-lg transition-all transform hover:scale-105 border border-ivam-border;
   }
 
   .card-surface {
-    @apply bg-ivam-surface/80 backdrop-blur-sm rounded-lg border border-ivam-border hover:border-ivam-accent transition-all shadow-lg hover:shadow-cyan-500/10;
+    @apply bg-ivam-surface/80 backdrop-blur-sm rounded-lg border border-ivam-border hover:border-ivam-accent transition-all shadow-lg hover:shadow-ivam-glow/10;
   }
 
   .tag-accent {
-    @apply px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-sm border border-cyan-500/30;
+    @apply px-3 py-1 rounded-full text-sm border;
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+    border-color: var(--tag-border);
   }
 }
 

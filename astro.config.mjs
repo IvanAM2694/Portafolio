@@ -16,4 +16,10 @@ export default defineConfig({
   integrations: [tailwind()],
   site,
   base,
+  // Spanish stays at the root (existing URLs keep working); English lives under /en/.
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
 });

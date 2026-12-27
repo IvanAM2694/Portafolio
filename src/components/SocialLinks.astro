@@ -1,5 +1,6 @@
 ---
-import { userData } from "../data/userData";
+import { getUserData } from "../data/userData";
+import { getLocale } from "../i18n/ui";
 
 interface Props {
   size?: "sm" | "md";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { size = "sm", orientation = "horizontal", class: className = "" } = Astro.props;
+const userData = getUserData(getLocale(Astro.currentLocale));
 
 const iconSize = size === "md" ? "w-6 h-6" : "w-5 h-5";
 const linkClass =
@@ -39,7 +41,7 @@ const linkClass =
     href={userData.github}
     target="_blank"
     rel="noopener noreferrer"
-    class:list={[linkClass, size === "sm" && "hover:text-white"]}
+    class:list={[linkClass, size === "sm" && "hover:text-ivam-heading"]}
     aria-label="GitHub"
     role="listitem"
   >
