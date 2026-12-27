@@ -148,6 +148,13 @@ const navSections = navSectionIds.map((id) => ({ id, label: t.nav.sections[id] }
   const NAV_OFFSET = 72;
 
   function resolveActiveHash(): string {
+    // The last section is short: at the bottom of the page its top never reaches the navbar,
+    // so without this the previous section would stay active (menu and language switch).
+    const atBottom =
+      window.scrollY > 0 &&
+      Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+    if (atBottom) return `#${navSectionIds[navSectionIds.length - 1]}`;
+
     const scrollY = window.scrollY + NAV_OFFSET;
     let activeId = navSectionIds[0];
 
