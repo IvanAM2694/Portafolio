@@ -66,6 +66,7 @@ Sin sección de formación por ahora.
 | Proyecto | URL demo | GitHub | Estado |
 |----------|----------|--------|--------|
 | VetERP | Pendiente | Pendiente | Mostrar sin links externos |
+| RetailTour3D | https://retailtour3d.ivamlabs.com | Privado | Demo pública (noindex); agregado por instrucción directa, pendiente de reflejar en los CV |
 | Peru Ancestral | Pendiente | Pendiente | Mostrar sin links externos |
 | Centro Neurológico Integral | https://centroneurologicointegral.com/ | — | Sitio público (Astro) |
 

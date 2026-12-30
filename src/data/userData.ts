@@ -343,6 +343,60 @@ const source: UserDataSource = {
       ],
     },
     {
+      name: "RetailTour3D",
+      description: {
+        es: "Demo para comercializar espacios publicitarios en tiendas: recorridos en 3D y video 360, ficha de cada espacio con medidas y precio, prueba del diseño del anunciante y consulta por WhatsApp.",
+        en: "Demo for selling in-store advertising spaces: 3D and 360 video tours, a detail sheet for each space with dimensions and price, advertiser artwork previews and WhatsApp inquiries.",
+      },
+      link: "https://retailtour3d.ivamlabs.com",
+      technologies: ["Astro", "React", "TypeScript", "Three.js", "React Three Fiber", "Leaflet", "Bun"],
+      language: "TypeScript",
+      gallery: [
+        {
+          file: "retailtour3d-mapa.webp",
+          alt: {
+            es: "Portada de RetailTour3D, con un mapa de Lima y tres tiendas demo con su área, visitas al mes y espacios disponibles.",
+            en: "RetailTour3D home page, with a map of Lima and three demo stores showing their area, monthly visits and available spaces.",
+          },
+        },
+        {
+          file: "retailtour3d-vista-general.webp",
+          alt: {
+            es: "Vista general en 3D de la tienda demo Miraflores, con sus 12 espacios publicitarios etiquetados, la lista de espacios y un minimapa de disponibilidad.",
+            en: "3D overview of the Miraflores demo store, with its 12 advertising spaces labeled, the list of spaces and an availability minimap.",
+          },
+        },
+        {
+          file: "retailtour3d-ficha-espacio.webp",
+          alt: {
+            es: "Ficha de la cabecera de góndola A-04, en estado reservado: medidas, material, precio referencial mensual y botón para consultar por WhatsApp.",
+            en: "Details for gondola end cap A-04, marked as reserved: dimensions, material, reference monthly price and a button to inquire via WhatsApp.",
+          },
+        },
+        {
+          file: "retailtour3d-recorrido-guiado.webp",
+          alt: {
+            es: "Recorrido guiado en la parada Cajas, con una barra para moverse entre la entrada, los pasillos y otras zonas de la tienda.",
+            en: "Guided tour at the checkout stop, with a bar to move between the entrance, the aisles and other areas of the store.",
+          },
+        },
+        {
+          file: "retailtour3d-simular-marca.webp",
+          alt: {
+            es: "Cuadro A-02 con una marca de ejemplo aplicada y la opción de subir un diseño propio para probarlo en el espacio.",
+            en: "Wall frame A-02 showing a sample brand, with the option to upload your own artwork and preview it in the space.",
+          },
+        },
+        {
+          file: "retailtour3d-video-360.webp",
+          alt: {
+            es: "Recorrido en video 360 de la tienda demo San Isidro, con espacios marcados sobre el video y la lista que indica el minuto en que aparece cada uno.",
+            en: "360 video tour of the San Isidro demo store, with spaces marked on the video and a list showing the timestamp where each one appears.",
+          },
+        },
+      ],
+    },
+    {
       name: "Peru Ancestral",
       description: {
         es: "Plataforma de turismo ancestral en Perú con reserva de tours y hoteles e integración de pagos IzyPay.",
